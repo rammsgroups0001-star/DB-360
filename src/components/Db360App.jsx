@@ -3,179 +3,243 @@ import React, { useEffect, useState } from 'react';
 const CONFIG = {
   brandName: 'DB 360',
   tagline: 'AI & Digital Skills',
-  parentLabel: 'Parent',
-  parentName: 'RAMMS GROUPS',
-  parentUrl: 'https://rammsgroups.in',
+  poweredByText: 'Powered by RAMMS GROUPS',
+  companyUrl: 'https://rammsgroups.in',
+  companyName: 'RAMMS GROUPS',
   udyamNo: 'UDYAM-UP-70-0040454',
   email: 'info@rammsgroups.in',
   whatsappDisplay: '+91 91237 42511',
   whatsappNumber: '919123742511',
   lastUpdated: '24 December 2026',
-  // Uploaded inside public/ folder (change extension if .jpg or .webp)
+  // Your PNG file inside public/ folder
   customLogoUrl: '/db360-logo.png',
-  // Paste official Razorpay checkout links here when active
+  // Add Razorpay payment links later when ready:
   razorpayLinks: {
     demo0: '',
-    starter99: '',
-    creator199: '',
-    complete299: '',
+    starter149: '',
+    creator299: '',
+    complete599: '',
+  },
+  // Add your 3 separate locked course website URLs later when ready:
+  courseAccessUrls: {
+    demo0: '',
+    starter149: '',
+    creator299: '',
+    complete599: '',
   },
 };
 
 const STATS = [
-  { value: '4 Platforms', label: 'ChatGPT, Canva, Gemini & Claude' },
-  { value: '₹0 – ₹299', label: 'Transparent One-Time Pricing' },
-  { value: '5 Days', label: '120-Hour Refund Policy' },
-  { value: 'Verified', label: 'Official Billing via Parent Entity' },
+  { value: '4 Tools', label: 'ChatGPT, Canva, Gemini & Claude' },
+  { value: '₹149 – ₹599', label: 'Simple One-Time Plans' },
+  { value: 'Up to ₹195', label: 'Refer & Earn Per Sale' },
+  { value: '5% / 5 Days', label: 'Clear Refund Rule' },
 ];
 
 const TOOLS_INFO = [
   {
-    code: 'GPT',
+    key: 'gpt',
     name: 'ChatGPT',
-    tier: '₹99+ Plans',
-    desc: 'Structured prompting techniques, research summaries, formal correspondence, and daily productivity workflows.',
+    subtitle: 'Smart Writing & Daily Help',
+    planTag: '₹149+ Plan',
+    accent: 'linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%)',
+    points: [
+      'Write clear prompts in simple language',
+      'Create study notes, emails, and replies fast',
+      'Save time on daily planning and ideas',
+    ],
   },
   {
-    code: 'CNV',
+    key: 'canva',
     name: 'Canva',
-    tier: '₹199+ Plans',
-    desc: 'Professional presentations, marketing creatives, social graphics, thumbnails, and brand-consistent layouts.',
+    subtitle: 'Clean Visual Design',
+    planTag: '₹299+ Plan',
+    accent: 'linear-gradient(135deg, #0284c7 0%, #38bdf8 100%)',
+    points: [
+      'Make posters, banners, and thumbnails',
+      'Build clean slide decks and social posts',
+      'Use ready layouts for business branding',
+    ],
   },
   {
-    code: 'GMN',
+    key: 'gemini',
     name: 'Gemini',
-    tier: '₹199+ Plans',
-    desc: 'Rapid information synthesis, document drafting, ideation frameworks, and workspace productivity workflows.',
+    subtitle: 'Fast Research & Summaries',
+    planTag: '₹299+ Plan',
+    accent: 'linear-gradient(135deg, #2563eb 0%, #6366f1 100%)',
+    points: [
+      'Research topics and organize ideas quickly',
+      'Summarize long notes and documents',
+      'Pair text planning with visual tasks',
+    ],
   },
   {
-    code: 'CLD',
+    key: 'claude',
     name: 'Claude',
-    tier: '₹299 Plan',
-    desc: 'Long-form business documentation, structured proposals, analytical drafting, and technical code prototyping.',
+    subtitle: 'Long Writing & Coding Help',
+    planTag: '₹599 Plan',
+    accent: 'linear-gradient(135deg, #102a6b 0%, #1d4ed8 100%)',
+    points: [
+      'Draft structured reports and proposals',
+      'Create clean webpage and code drafts',
+      'Handle large text projects with clarity',
+    ],
   },
 ];
 
 const DEMO_PACK = {
   id: 'demo0',
-  tier: 'Complimentary Access',
-  title: 'Introductory AI Overview Demo',
+  tier: 'Free Demo',
+  title: 'Free AI Overview Demo',
   price: '₹0',
-  tools: ['AI Fundamentals', 'Curriculum Roadmap', 'Sample Module'],
+  tools: ['AI Basics', 'Course Guide', 'Sample Lesson'],
   summary:
-    'Preview the learning structure and practical use cases at no cost prior to enrolling in a paid program.',
+    'Try our free overview first to see how the training works before choosing a paid plan.',
 };
 
 const COURSES = [
   {
-    id: 'starter99',
-    tier: 'Foundation Plan',
-    title: 'ChatGPT Essentials',
-    price: '₹99',
+    id: 'starter149',
+    tier: 'Starter Plan',
+    title: 'ChatGPT Course',
+    price: '₹149',
     tools: ['ChatGPT'],
-    bestFor: 'Students & First-Time AI Learners',
-    popular: false,
+    bestFor: 'Beginners & Students',
+    badge: '',
+    cardStyle: '',
+    bundleNote: '',
     features: [
-      'Structured prompting fundamentals for accurate outputs',
-      'Academic research, note summarization, and drafting workflows',
-      'Professional emails, profiles, and business communication',
-      'Practical exercises compatible with mobile and desktop',
+      'Step-by-step ChatGPT basics and clear prompts',
+      'Study notes, summaries, and daily writing tasks',
+      'Email, message, and social caption practice',
+      'Works smoothly on both mobile and laptop',
     ],
   },
   {
-    id: 'creator199',
-    tier: 'Professional Plan',
+    id: 'creator299',
+    tier: 'Creator Plan',
     title: 'ChatGPT + Canva + Gemini',
-    price: '₹199',
+    price: '₹299',
     tools: ['ChatGPT', 'Canva', 'Gemini'],
-    bestFor: 'Creators, Freelancers & Small Enterprises',
-    popular: true,
+    bestFor: 'Creators, Freelancers & Small Shops',
+    badge: 'Most Popular',
+    cardStyle: 'popular',
+    bundleNote: 'Includes the full ₹149 Plan',
     features: [
-      'All modules included in the ₹99 Foundation Plan',
-      'Canva workflows for decks, posters, banners, and social assets',
-      'Gemini for rapid research synthesis and content planning',
-      'Integrated text-and-design workflow for faster delivery',
+      'Everything inside the ₹149 ChatGPT Course',
+      'Canva design for posters, slides, and thumbnails',
+      'Gemini for quick research and content planning',
+      'Simple workflow to create and design faster',
     ],
   },
   {
-    id: 'complete299',
-    tier: 'Comprehensive Plan',
+    id: 'complete599',
+    tier: 'Complete Plan',
     title: 'ChatGPT + Canva + Gemini + Claude',
-    price: '₹299',
+    price: '₹599',
     tools: ['ChatGPT', 'Canva', 'Gemini', 'Claude'],
-    bestFor: 'Advanced Learners & Digital Service Providers',
-    popular: false,
+    bestFor: 'Complete AI Learning Bundle',
+    badge: 'Best Value',
+    cardStyle: 'best-value',
+    bundleNote: 'Includes BOTH ₹149 + ₹299 Plans Free',
     features: [
-      'All modules included in the ₹199 Professional Plan',
-      'Claude for long-form reports, SOPs, and client proposals',
-      'Structured drafting for web layouts and coding workflows',
-      'Complete four-platform operational productivity framework',
+      'Full access to both the ₹149 and ₹299 plans',
+      'Claude for long documents, reports, and plans',
+      'Website and basic coding workflow guidance',
+      'Complete four-tool daily productivity bundle',
     ],
   },
 ];
 
 const COMPARE_ROWS = [
-  { feature: 'ChatGPT Prompting & Productivity', demo: 'Overview', p99: '✓', p199: '✓', p299: '✓' },
-  { feature: 'Canva Visual & Deck Workflows', demo: '—', p99: '—', p199: '✓', p299: '✓' },
-  { feature: 'Gemini Research & Drafting', demo: '—', p99: '—', p199: '✓', p299: '✓' },
-  { feature: 'Claude Documentation & Prototyping', demo: '—', p99: '—', p199: '—', p299: '✓' },
-  { feature: 'Mobile & Desktop Compatibility', demo: '✓', p99: '✓', p199: '✓', p299: '✓' },
-  { feature: 'Official Payment Receipt & Support', demo: '—', p99: '✓', p199: '✓', p299: '✓' },
-  { feature: '5-Day (120-Hour) Refund Eligibility', demo: 'Free', p99: '✓', p199: '✓', p299: '✓' },
-  { feature: 'Third-Party Paid Subscriptions Included', demo: 'No', p99: 'No', p199: 'No', p299: 'No' },
+  { feature: 'ChatGPT Course', demo: 'Preview', p149: '✓', p299: '✓', p599: '✓' },
+  { feature: 'Canva Design Module', demo: '—', p149: '—', p299: '✓', p599: '✓' },
+  { feature: 'Gemini Research Module', demo: '—', p149: '—', p299: '✓', p599: '✓' },
+  { feature: 'Claude Writing & Coding Module', demo: '—', p149: '—', p299: '—', p599: '✓' },
+  { feature: 'Includes Earlier Lower Plans', demo: '—', p149: '—', p299: '₹149 Included', p599: '₹149 + ₹299' },
+  { feature: 'Separate Locked Video Portal', demo: 'Soon', p149: 'Ready Soon', p299: 'Ready Soon', p599: 'Ready Soon' },
+  { feature: 'One-Time Payment (No Auto-Pay)', demo: 'Free', p149: '✓', p299: '✓', p599: '✓' },
+  { feature: 'Paid AI Tool Subscriptions Included', demo: 'No', p149: 'No', p299: 'No', p599: 'No' },
+];
+
+const REFER_TIERS = [
+  {
+    id: 'starter149',
+    plan: '₹149 Plan Referral',
+    commission: '₹49',
+    sub: 'Per confirmed sale of the ChatGPT Course',
+    example: 'Example: 10 sales = ₹490',
+    top: false,
+  },
+  {
+    id: 'creator299',
+    plan: '₹299 Plan Referral',
+    commission: '₹110',
+    sub: 'Per confirmed sale of ChatGPT + Canva + Gemini',
+    example: 'Example: 10 sales = ₹1,100',
+    top: false,
+  },
+  {
+    id: 'complete599',
+    plan: '₹599 Plan Referral',
+    commission: '₹195',
+    sub: 'Per confirmed sale of the Complete 4-Tool Bundle',
+    example: 'Example: 10 sales = ₹1,950',
+    top: true,
+  },
 ];
 
 const STEPS = [
   {
     num: '01',
-    title: 'Select a Program',
-    desc: 'Start with the complimentary ₹0 demo or select the ₹99, ₹199, or ₹299 plan aligned with your goals.',
+    title: 'Choose Your Plan',
+    desc: 'Pick the ₹0 Free Demo or choose from ₹149, ₹299, or ₹599 based on the tools you want.',
   },
   {
     num: '02',
-    title: 'Complete Official Checkout',
-    desc: 'Pay strictly through verified invoices or checkout links issued by RAMMS GROUPS. Unverified transfers are not accepted.',
+    title: 'Pay Officially',
+    desc: 'Complete a one-time payment only through official RAMMS GROUPS checkout links when live.',
   },
   {
     num: '03',
-    title: 'Receive Access Credentials',
-    desc: 'Upon payment confirmation, course access instructions are delivered to your registered email or WhatsApp contact.',
+    title: 'Use Access Button',
+    desc: 'After purchase, open the locked video portal for your plan using the Access Course button.',
   },
   {
     num: '04',
-    title: 'Implement at Your Pace',
-    desc: 'Review modules on mobile or desktop and apply structured workflows directly to academic or business tasks.',
+    title: 'Learn & Share',
+    desc: 'Practice at your own pace on mobile or laptop, and join Refer & Earn on WhatsApp anytime.',
   },
 ];
 
 const FAQS = [
   {
-    q: 'Are paid subscriptions (ChatGPT Plus, Canva Pro, Claude Pro) included in the course fee?',
-    a: 'No. Enrollment covers instructional training and workflow guidance only. Paid subscriptions to third-party software platforms are not included; learners can practice using standard free tiers.',
+    q: 'If I buy the ₹599 plan, do I get the ₹149 and ₹299 plans too?',
+    a: 'Yes. Buying the ₹599 Complete Plan includes full access to both the ₹149 ChatGPT plan and the ₹299 Creator plan along with the Claude module. Similarly, the ₹299 plan includes the ₹149 plan.',
   },
   {
-    q: 'Can these programs be completed using a smartphone?',
-    a: 'Yes. All modules and recommended exercises are structured to be accessible and practical on both mobile devices and desktop computers.',
+    q: 'What is the Access Course button next to Enroll Now?',
+    a: 'Each paid plan will have its own separate, locked course website with videos. Once live, enrolled learners will use the Access Course button to open their locked portal.',
   },
   {
-    q: 'Is the course fee a one-time payment or a recurring subscription?',
-    a: 'All listed prices (₹99, ₹199, and ₹299) are strictly one-time enrollment fees. There are no recurring billing cycles or automatic renewals.',
+    q: 'When am I NOT eligible for a refund?',
+    a: 'No refund is given if you have viewed, opened, downloaded, or used more than 5% of the course content, or if the request is sent after 5 days (120 hours) from purchase.',
   },
   {
-    q: 'What is the refund policy and processing timeline?',
-    a: 'Eligible refund requests may be submitted within 5 days (120 hours) of purchase via info@rammsgroups.in with valid payment proof. Approved refunds are typically initiated within 2 business days and generally reflect within 5–7 business days depending on your bank or payment gateway.',
+    q: 'Are paid AI subscriptions (ChatGPT Plus, Canva Pro, Claude Pro) included?',
+    a: 'No. The fee is only for DB 360 learning content and guides. Paid subscriptions to third-party platforms are not included, and you can practice using their free tiers.',
   },
   {
-    q: 'What is the relationship between DB 360 and RAMMS GROUPS?',
-    a: 'DB 360 is an independent digital education brand operating under its parent organization, RAMMS GROUPS (MSME Udyam Reg: UDYAM-UP-70-0040454). Official billing, invoicing, and policy governance are handled through verified RAMMS GROUPS channels.',
+    q: 'How does Refer & Earn work?',
+    a: 'It is open to everyone. Message us on WhatsApp only to register and share DB 360 plans. You earn ₹49 on a ₹149 sale, ₹110 on a ₹299 sale, and ₹195 on a ₹599 sale after a confirmed, non-refunded payment.',
   },
   {
-    q: 'Does DB 360 charge application fees or promise guaranteed income?',
-    a: 'No. We do not charge job application or registration fees, and we make no guarantee of income, client acquisition, or employment placement. Always verify communications against official domains and contact channels.',
+    q: 'How is DB 360 connected to RAMMS GROUPS?',
+    a: 'DB 360 is powered by RAMMS GROUPS (MSME Udyam Reg: UDYAM-UP-70-0040454). Official billing, invoices, and support run through RAMMS GROUPS channels.',
   },
 ];
 
-function DbLogoMark({ size = 40 }) {
+function DbLogoMark({ size = 44 }) {
   const [imgFailed, setImgFailed] = useState(false);
 
   if (CONFIG.customLogoUrl && !imgFailed) {
@@ -183,9 +247,8 @@ function DbLogoMark({ size = 40 }) {
       <img
         src={CONFIG.customLogoUrl}
         alt={`${CONFIG.brandName} Logo`}
-        width={size}
-        height={size}
         className="brand-logo-img"
+        style={{ height: `${size}px` }}
         onError={() => setImgFailed(true)}
       />
     );
@@ -201,27 +264,46 @@ function DbLogoMark({ size = 40 }) {
       className="brand-mark-svg"
       aria-hidden="true"
     >
-      <rect width="64" height="64" rx="16" fill="#0f2964" />
-      <path
-        d="M54.2 26 A23 23 0 1 1 43.5 12.1"
-        stroke="#38bdf8"
-        strokeWidth="3.4"
-        strokeLinecap="round"
-      />
-      <circle cx="50.3" cy="18" r="3.3" fill="#ffffff" />
-      <path
-        d="M18 22.5 L22.5 22.5 C28 22.5 30 26.2 30 32 C30 37.8 28 41.5 22.5 41.5 L18 41.5 Z"
-        stroke="#ffffff"
-        strokeWidth="3.7"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M34.5 41.5 L34.5 22.5 L40.2 22.5 C43.8 22.5 45.2 24.6 45.2 27.1 C45.2 29.6 43.6 31.6 40 31.6 L34.5 31.6 M40.2 31.6 C44.6 31.6 46.5 33.8 46.5 36.6 C46.5 39.5 44.5 41.5 40.6 41.5 L34.5 41.5"
-        stroke="#38bdf8"
-        strokeWidth="3.7"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+      <rect width="64" height="64" rx="16" fill="#102a6b" />
+      <path d="M54 26 A23 23 0 1 1 43.5 12" stroke="#38bdf8" strokeWidth="3.5" strokeLinecap="round" />
+      <circle cx="50.3" cy="18" r="3.2" fill="#ffffff" />
+      <path d="M18 22.5 L22.5 22.5 C28 22.5 30 26.2 30 32 C30 37.8 28 41.5 22.5 41.5 L18 41.5 Z" stroke="#ffffff" strokeWidth="3.7" strokeLinejoin="round" />
+      <path d="M34.5 41.5 L34.5 22.5 L40.2 22.5 C43.8 22.5 45.2 24.6 45.2 27.1 C45.2 29.6 43.6 31.6 40 31.6 L34.5 31.6 M40.2 31.6 C44.6 31.6 46.5 33.8 46.5 36.6 C46.5 39.5 44.5 41.5 40.6 41.5 L34.5 41.5" stroke="#38bdf8" strokeWidth="3.7" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function ToolSvg({ type }) {
+  if (type === 'gpt') {
+    return (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+        <path d="M8 9h8" />
+        <path d="M8 13h5" />
+      </svg>
+    );
+  }
+  if (type === 'canva') {
+    return (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <rect width="18" height="14" x="3" y="5" rx="3" />
+        <circle cx="8.5" cy="10" r="1.5" />
+        <path d="m21 15-5-5L5 21" />
+      </svg>
+    );
+  }
+  if (type === 'gemini') {
+    return (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M12 2 14.8 9.2 22 12l-7.2 2.8L12 22l-2.8-7.2L2 12l7.2-2.8Z" />
+      </svg>
+    );
+  }
+  return (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <polyline points="16 18 22 12 16 6" />
+      <polyline points="8 6 2 12 8 18" />
+      <line x1="14" y1="4" x2="10" y2="20" />
     </svg>
   );
 }
@@ -230,6 +312,15 @@ function CheckSvg() {
   return (
     <svg className="check-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M20 6 9 17l-5-5" />
+    </svg>
+  );
+}
+
+function LockSvg() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect width="18" height="11" x="3" y="11" rx="2" />
+      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
     </svg>
   );
 }
@@ -271,22 +362,77 @@ function ChatSvg() {
   );
 }
 
-export default function Db360App() {
+function ReferSection() {
+  const buildReferWaUrl = (label = 'DB 360 Refer & Earn Program') => {
+    const text = `Hello DB 360 Team, I want to join the Refer & Earn program (${label}). Please share my referral details.`;
+    return `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`;
+  };
+
+  return (
+    <section className="section" id="refer">
+      <div className="container">
+        <div className="refer-shell reveal">
+          <div className="section-head" style={{ marginBottom: '30px' }}>
+            <span className="section-label">Open Program • WhatsApp Only</span>
+            <h2>Refer &amp; Earn Commission</h2>
+            <p>
+              Open to everyone. Share DB 360 plans with friends or learners and earn a
+              fixed commission on every confirmed, non-refunded sale. All referral
+              registration and tracking happens only on WhatsApp.
+            </p>
+          </div>
+
+          <div className="refer-grid">
+            {REFER_TIERS.map((tier) => (
+              <div key={tier.id} className={`refer-card ${tier.top ? 'top' : ''}`}>
+                <span className="refer-plan-tag">{tier.plan}</span>
+                <div className="refer-earning">{tier.commission}</div>
+                <p className="refer-sub">{tier.sub}</p>
+                <div className="refer-sample">{tier.example}</div>
+                <a
+                  href={buildReferWaUrl(`${tier.plan} - ${tier.commission} commission`)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-whatsapp btn-full"
+                >
+                  Join on WhatsApp ↗
+                </a>
+              </div>
+            ))}
+          </div>
+
+          <div className="refer-bottom-bar">
+            <p>
+              <strong>Simple Rule:</strong> To join Refer &amp; Earn or check payouts,
+              message us on WhatsApp only (no email or form needed). Commission applies
+              only after a successful payment that does not go into a refund. Earnings
+              depend on actual confirmed referrals.
+            </p>
+            <a
+              href={buildReferWaUrl('All Plans')}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-whatsapp"
+            >
+              Message on WhatsApp ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default function Db360App({ pageMode = 'home' }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [selectedCourse, setSelectedCourse] = useState(null);
+  const [modalState, setModalState] = useState(null); // { mode: 'enroll' | 'access', course }
   const [openFaq, setOpenFaq] = useState(0);
   const [copied, setCopied] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [scrollPct, setScrollPct] = useState(0);
   const [jsReady, setJsReady] = useState(false);
 
-  const [formData, setFormData] = useState({
-    name: '',
-    contact: '',
-    topic: 'Program Inquiry (₹99 / ₹199 / ₹299)',
-    message: '',
-  });
-  const [formError, setFormError] = useState('');
+  const isReferPage = pageMode === 'refer';
 
   useEffect(() => {
     setJsReady(true);
@@ -294,14 +440,12 @@ export default function Db360App() {
     const onScroll = () => {
       const top = window.scrollY || 0;
       setScrolled(top > 24);
-      const docHeight =
-        document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? Math.min(100, (top / docHeight) * 100) : 0;
-      setScrollPct(pct);
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollPct(docHeight > 0 ? Math.min(100, (top / docHeight) * 100) : 0);
     };
 
     const onKeyDown = (e) => {
-      if (e.key === 'Escape') setSelectedCourse(null);
+      if (e.key === 'Escape') setModalState(null);
     };
 
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -321,7 +465,7 @@ export default function Db360App() {
             }
           });
         },
-        { threshold: 0.04, rootMargin: '0px 0px -18px 0px' }
+        { threshold: 0.04, rootMargin: '0px 0px -16px 0px' }
       );
       elements.forEach((el) => observer.observe(el));
     } else {
@@ -330,7 +474,7 @@ export default function Db360App() {
 
     const safetyTimer = window.setTimeout(() => {
       elements.forEach((el) => el.classList.add('is-visible'));
-    }, 1600);
+    }, 1500);
 
     return () => {
       window.removeEventListener('scroll', onScroll);
@@ -340,24 +484,32 @@ export default function Db360App() {
     };
   }, []);
 
-  const buildCourseWhatsAppUrl = (course) => {
-    const text = `Hello ${CONFIG.brandName} Team, I would like enrollment details for ${course.title} (${course.price}). Kindly share the official checkout instructions.`;
+  const buildEnrollWaUrl = (course) => {
+    const text = `Hello DB 360 Team, I want to enroll in ${course.title} (${course.price}). Please share the official payment link.`;
     return `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`;
   };
 
-  const buildCourseMailUrl = (course) => {
-    const subject = `${CONFIG.brandName} Enrollment Inquiry - ${course.title} (${course.price})`;
-    const body = `Hello ${CONFIG.brandName} Team,\n\nI would like to enroll in ${course.title} (${course.price}).\nKindly share the official payment link and course access procedure.\n\nFull Name:\nCity:\nContact Number:`;
-    return `mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const buildAccessWaUrl = (course) => {
+    const text = `Hello DB 360 Team, I want access details for the locked ${course.title} (${course.price}) video portal.`;
+    return `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`;
   };
 
   const handleEnrollClick = (course) => {
-    const directLink = CONFIG.razorpayLinks[course.id];
-    if (directLink) {
-      window.open(directLink, '_blank', 'noopener,noreferrer');
+    const paymentUrl = CONFIG.razorpayLinks[course.id];
+    if (paymentUrl) {
+      window.open(paymentUrl, '_blank', 'noopener,noreferrer');
       return;
     }
-    setSelectedCourse(course);
+    setModalState({ mode: 'enroll', course });
+  };
+
+  const handleAccessClick = (course) => {
+    const portalUrl = CONFIG.courseAccessUrls[course.id];
+    if (portalUrl) {
+      window.open(portalUrl, '_blank', 'noopener,noreferrer');
+      return;
+    }
+    setModalState({ mode: 'access', course });
   };
 
   const handleCopyEmail = async () => {
@@ -370,58 +522,24 @@ export default function Db360App() {
     }
   };
 
-  const handleFormChange = (e) => {
-    setFormError('');
-    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
-  };
-
-  const sendContactWhatsApp = () => {
-    if (!formData.name.trim() || !formData.message.trim()) {
-      setFormError('Please provide both your name and message before proceeding.');
-      return;
-    }
-    const text = [
-      `Hello ${CONFIG.brandName} Team,`,
-      `Name: ${formData.name.trim()}`,
-      formData.contact.trim() ? `Phone/City: ${formData.contact.trim()}` : null,
-      `Subject: ${formData.topic}`,
-      `Message: ${formData.message.trim()}`,
-    ]
-      .filter(Boolean)
-      .join('\n');
-    window.open(
-      `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`,
-      '_blank',
-      'noopener,noreferrer'
-    );
-  };
-
-  const sendContactEmail = () => {
-    if (!formData.name.trim() || !formData.message.trim()) {
-      setFormError('Please provide both your name and message before proceeding.');
-      return;
-    }
-    const subject = `${CONFIG.brandName} Inquiry - ${formData.topic}`;
-    const body = [
-      `Name: ${formData.name.trim()}`,
-      `Phone/City: ${formData.contact.trim() || 'Not provided'}`,
-      `Subject: ${formData.topic}`,
-      '',
-      formData.message.trim(),
-    ].join('\n');
-    window.location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  };
+  const homePrefix = isReferPage ? '/' : '';
 
   return (
     <div className={`app-shell ${jsReady ? 'js-ready' : ''}`}>
       <div className="scroll-progress" style={{ width: `${scrollPct}%` }} aria-hidden="true" />
-      <div className="bg-scene" aria-hidden="true" />
+      <div className="bg-scene" aria-hidden="true">
+        <div className="frost-orb orb-1" />
+        <div className="frost-orb orb-2" />
+        <div className="frost-orb orb-3" />
+        <div className="frost-orb orb-4" />
+        <div className="bg-dots" />
+      </div>
 
-      {/* Sticky White Frosted Glass Navigation */}
+      {/* Frosted White Sticky Navbar */}
       <div className="navbar-wrap">
         <header className={`navbar ${scrolled ? 'scrolled' : ''}`}>
-          <a href="#top" className="brand" aria-label={`${CONFIG.brandName} Home`}>
-            <DbLogoMark size={40} />
+          <a href={isReferPage ? '/' : '#top'} className="brand" aria-label="DB 360 Home">
+            <DbLogoMark size={44} />
             <span className="brand-text">
               <span className="brand-title">{CONFIG.brandName}</span>
               <span className="brand-sub">{CONFIG.tagline}</span>
@@ -429,24 +547,24 @@ export default function Db360App() {
           </a>
 
           <nav className="nav-links" aria-label="Main Navigation">
-            <a href="#courses">Programs</a>
-            <a href="#roadmap">Process</a>
-            <a href="#about">About</a>
-            <a href="#policies">Policies</a>
-            <a href="#faq">FAQ</a>
-            <a href="#contact">Contact</a>
+            <a href={`${homePrefix}#tools`}>Tools</a>
+            <a href={`${homePrefix}#courses`}>Plans</a>
+            <a href={isReferPage ? '#refer' : '#refer'}>Refer &amp; Earn</a>
+            <a href={`${homePrefix}#policies`}>Policies</a>
+            <a href={`${homePrefix}#faq`}>FAQ</a>
+            <a href={`${homePrefix}#contact`}>Contact</a>
           </nav>
 
           <div className="nav-actions">
             <a
-              href={CONFIG.parentUrl}
+              href={CONFIG.companyUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-outline btn-sm btn-parent"
+              className="btn btn-glass btn-sm btn-powered"
             >
-              {CONFIG.parentLabel}: {CONFIG.parentName} ↗
+              {CONFIG.companyName} ↗
             </a>
-            <a href="#contact" className="btn btn-primary btn-sm btn-nav-contact">
+            <a href={`${homePrefix}#contact`} className="btn btn-primary btn-sm btn-nav-contact">
               Contact Us
             </a>
             <button
@@ -463,867 +581,823 @@ export default function Db360App() {
 
         {menuOpen && (
           <div className="mobile-menu">
-            <a href="#tools" onClick={() => setMenuOpen(false)}>AI Platforms</a>
-            <a href="#courses" onClick={() => setMenuOpen(false)}>Programs (₹0 – ₹299)</a>
-            <a href="#roadmap" onClick={() => setMenuOpen(false)}>Enrollment Process</a>
-            <a href="#about" onClick={() => setMenuOpen(false)}>About {CONFIG.brandName}</a>
-            <a href="#terms" onClick={() => setMenuOpen(false)}>Terms &amp; Conditions</a>
-            <a href="#refund" onClick={() => setMenuOpen(false)}>Refund Policy</a>
-            <a href="#privacy" onClick={() => setMenuOpen(false)}>Privacy Policy</a>
-            <a href="#disclaimer" onClick={() => setMenuOpen(false)}>Disclaimer</a>
-            <a href="#faq" onClick={() => setMenuOpen(false)}>FAQ</a>
-            <a href="#contact" className="btn btn-primary btn-full" onClick={() => setMenuOpen(false)}>
+            <a href={`${homePrefix}#tools`} onClick={() => setMenuOpen(false)}>AI Tools</a>
+            <a href={`${homePrefix}#courses`} onClick={() => setMenuOpen(false)}>Plans (₹0 – ₹599)</a>
+            <a href="#refer" onClick={() => setMenuOpen(false)}>Refer &amp; Earn</a>
+            <a href={`${homePrefix}#roadmap`} onClick={() => setMenuOpen(false)}>How It Works</a>
+            <a href={`${homePrefix}#about`} onClick={() => setMenuOpen(false)}>About DB 360</a>
+            <a href={`${homePrefix}#terms`} onClick={() => setMenuOpen(false)}>Terms &amp; Conditions</a>
+            <a href={`${homePrefix}#refund`} onClick={() => setMenuOpen(false)}>Refund Policy</a>
+            <a href={`${homePrefix}#privacy`} onClick={() => setMenuOpen(false)}>Privacy Policy</a>
+            <a href={`${homePrefix}#disclaimer`} onClick={() => setMenuOpen(false)}>Disclaimer</a>
+            <a href={`${homePrefix}#faq`} onClick={() => setMenuOpen(false)}>FAQ</a>
+            <a href={`${homePrefix}#contact`} className="btn btn-primary btn-full" onClick={() => setMenuOpen(false)}>
               Contact Us
             </a>
             <a
-              href={CONFIG.parentUrl}
+              href={CONFIG.companyUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-outline btn-full"
+              className="btn btn-glass btn-full"
             >
-              {CONFIG.parentLabel} Website ↗
+              Visit {CONFIG.companyName} ↗
             </a>
           </div>
         )}
       </div>
 
       <main id="top">
-        {/* Hero Section */}
-        <section className="hero">
-          <div className="container hero-grid">
-            <div>
-              <div className="pill">
-                <span className="pill-dot" />
-                {CONFIG.brandName} • {CONFIG.parentLabel}: {CONFIG.parentName}
-              </div>
-
-              <h1 className="hero-title">
-                Practical <span className="text-accent">AI &amp; Digital Productivity</span> Programs
-              </h1>
-
-              <p className="hero-desc">
-                Structured, accessible training on ChatGPT, Canva, Gemini, and Claude
-                designed for students, professionals, and emerging businesses.
-                Start with a complimentary overview or enroll in one-time plans from ₹99 to ₹299.
-              </p>
-
-              <div className="hero-cta">
-                <a href="#courses" className="btn btn-primary">
-                  View Programs
-                </a>
-                <a href="#contact" className="btn btn-sky">
-                  Contact Us
-                </a>
-                <a
-                  href={CONFIG.parentUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-outline"
-                >
-                  {CONFIG.parentLabel} Site ↗
-                </a>
-              </div>
-
-              <div className="trust-row">
-                <span className="trust-chip">MSME: {CONFIG.udyamNo}</span>
-                <span className="trust-chip">5-Day Refund Window</span>
-                <span className="trust-chip">One-Time Enrollment Fee</span>
-                <span className="trust-chip">Mobile &amp; Desktop Ready</span>
-              </div>
-            </div>
-
-            <aside className="glass-stack-card" aria-label="Program Tiers Overview">
-              <div className="stack-head">
-                <span>
-                  <span className="stack-dot" />
-                  {CONFIG.brandName} Learning Path
-                </span>
-                <span>Official Catalog</span>
-              </div>
-
-              <div className="stack-rows">
-                <div className="stack-row">
-                  <div>
-                    <strong>Introductory Demo</strong>
-                    <small>Overview &amp; AI Roadmap</small>
-                  </div>
-                  <span className="stack-price">₹0</span>
-                </div>
-                <div className="stack-row">
-                  <div>
-                    <strong>Foundation Plan</strong>
-                    <small>ChatGPT</small>
-                  </div>
-                  <span className="stack-price">₹99</span>
-                </div>
-                <div className="stack-row active">
-                  <div>
-                    <strong>Professional Plan ★</strong>
-                    <small>ChatGPT + Canva + Gemini</small>
-                  </div>
-                  <span className="stack-price">₹199</span>
-                </div>
-                <div className="stack-row">
-                  <div>
-                    <strong>Comprehensive Plan</strong>
-                    <small>ChatGPT + Canva + Gemini + Claude</small>
-                  </div>
-                  <span className="stack-price">₹299</span>
-                </div>
-              </div>
-
-              <div className="stack-foot">
-                <span>Official billing: rammsgroups.in</span>
-                <a href="#courses" style={{ color: '#1e40af', fontWeight: 700 }}>
-                  Explore plans →
-                </a>
-              </div>
-            </aside>
-          </div>
-        </section>
-
-        {/* Key Highlights Strip */}
-        <section className="stats-strip" aria-label="Key Highlights">
-          <div className="container stats-grid">
-            {STATS.map((s) => (
-              <div key={s.value} className="stat-card reveal">
-                <div className="stat-value">{s.value}</div>
-                <div className="stat-label">{s.label}</div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Platforms Covered */}
-        <section className="section section-alt" id="tools">
-          <div className="container">
-            <div className="section-head reveal">
-              <span className="section-label">Curriculum Scope</span>
-              <h2>Four Core Digital Platforms</h2>
-              <p>
-                Focused, workflow-oriented modules covering the primary AI and design
-                platforms used across academic, creative, and business environments.
-              </p>
-            </div>
-
-            <div className="tools-grid">
-              {TOOLS_INFO.map((tool) => (
-                <article key={tool.name} className="tool-card reveal">
-                  <div className="tool-badge-icon">{tool.code}</div>
-                  <span className="tool-tier-tag">{tool.tier}</span>
-                  <h3>{tool.name}</h3>
-                  <p>{tool.desc}</p>
-                </article>
-              ))}
+        {isReferPage ? (
+          <div style={{ paddingTop: '28px', paddingBottom: '40px' }}>
+            <ReferSection />
+            <div className="container" style={{ textAlign: 'center', marginTop: '12px' }}>
+              <a href="/" className="btn btn-glass">
+                ← Back to DB 360 Home
+              </a>
             </div>
           </div>
-        </section>
+        ) : (
+          <>
+            {/* Hero Section */}
+            <section className="hero">
+              <div className="container hero-grid">
+                <div>
+                  <div className="pill">
+                    <span className="pill-dot" />
+                    {CONFIG.brandName} • {CONFIG.poweredByText}
+                  </div>
 
-        {/* Programs & Pricing */}
-        <section className="section" id="courses">
-          <div className="container">
-            <div className="section-head reveal">
-              <span className="section-label">Enrollment Plans</span>
-              <h2>Select Your {CONFIG.brandName} Program</h2>
-              <p>
-                Transparent one-time pricing with clear deliverables and zero recurring charges.
-                Begin with the complimentary demo or select a structured track below.
-              </p>
-            </div>
+                  <h1 className="hero-title">
+                    Learn Practical <span className="text-gradient">AI &amp; Digital Skills</span> With Ease
+                  </h1>
 
-            <div className="demo-banner reveal">
-              <div className="demo-copy">
-                <span className="demo-tag">₹0 • Complimentary Demo</span>
-                <h3>Start With the Introductory AI Overview</h3>
-                <p>{DEMO_PACK.summary}</p>
+                  <p className="hero-desc">
+                    Simple, step-by-step training on ChatGPT, Canva, Gemini, and Claude.
+                    Start free with the ₹0 demo or choose one-time plans from ₹149 to ₹599
+                    with zero monthly charges.
+                  </p>
+
+                  <div className="hero-cta">
+                    <a href="#courses" className="btn btn-primary">
+                      View Plans
+                    </a>
+                    <a href="#refer" className="btn btn-whatsapp">
+                      Refer &amp; Earn
+                    </a>
+                    <a
+                      href={CONFIG.companyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-glass"
+                    >
+                      RAMMS GROUPS ↗
+                    </a>
+                  </div>
+
+                  <div className="trust-row">
+                    <span className="trust-chip">MSME: {CONFIG.udyamNo}</span>
+                    <span className="trust-chip">One-Time Fee</span>
+                    <span className="trust-chip">5% Usage Refund Rule</span>
+                    <span className="trust-chip">Mobile &amp; Laptop Ready</span>
+                  </div>
+                </div>
+
+                <aside className="glass-stack-card" aria-label="Plan Summary">
+                  <div className="stack-head">
+                    <span>
+                      <span className="stack-dot" />
+                      DB 360 Plans
+                    </span>
+                    <span>{CONFIG.poweredByText}</span>
+                  </div>
+
+                  <div className="stack-rows">
+                    <div className="stack-row">
+                      <div>
+                        <strong>Free Demo</strong>
+                        <small>Quick Overview</small>
+                      </div>
+                      <span className="stack-price">₹0</span>
+                    </div>
+                    <div className="stack-row">
+                      <div>
+                        <strong>Starter Plan</strong>
+                        <small>ChatGPT</small>
+                      </div>
+                      <span className="stack-price">₹149</span>
+                    </div>
+                    <div className="stack-row active">
+                      <div>
+                        <strong>Creator Plan ★</strong>
+                        <small>ChatGPT + Canva + Gemini (incl. ₹149)</small>
+                      </div>
+                      <span className="stack-price">₹299</span>
+                    </div>
+                    <div className="stack-row">
+                      <div>
+                        <strong>Complete Plan</strong>
+                        <small>All 4 Tools (incl. ₹149 + ₹299)</small>
+                      </div>
+                      <span className="stack-price">₹599</span>
+                    </div>
+                  </div>
+
+                  <div className="stack-foot">
+                    <span>Separate locked video portals</span>
+                    <a href="#courses" style={{ color: '#1d4ed8', fontWeight: 700 }}>
+                      Explore →
+                    </a>
+                  </div>
+                </aside>
               </div>
-              <button
-                type="button"
-                className="btn btn-primary"
-                onClick={() => handleEnrollClick(DEMO_PACK)}
-              >
-                Access Free Demo
-              </button>
-            </div>
+            </section>
 
-            <div className="courses-grid">
-              {COURSES.map((course) => (
-                <article
-                  key={course.id}
-                  className={`course-card reveal ${course.popular ? 'popular' : ''}`}
-                >
-                  {course.popular && (
-                    <span className="badge-popular">Most Selected</span>
-                  )}
-
-                  <span className="tier-name">{course.tier}</span>
-                  <h3 className="course-title">{course.title}</h3>
-                  <p className="course-best">{course.bestFor}</p>
-
-                  <div className="price-row">
-                    <span className="price">{course.price}</span>
-                    <span className="price-note">one-time fee</span>
+            {/* Quick Stats */}
+            <section className="stats-strip" aria-label="Key Highlights">
+              <div className="container stats-grid">
+                {STATS.map((s) => (
+                  <div key={s.value} className="stat-card reveal">
+                    <div className="stat-value">{s.value}</div>
+                    <div className="stat-label">{s.label}</div>
                   </div>
+                ))}
+              </div>
+            </section>
 
-                  <div className="tool-pills">
-                    {course.tools.map((tool) => (
-                      <span key={tool} className="tool-pill">
-                        {tool}
-                      </span>
-                    ))}
-                  </div>
+            {/* REDESIGNED Tools Section (Upgraded from 2nd Screenshot) */}
+            <section className="section" id="tools">
+              <div className="container">
+                <div className="section-head reveal">
+                  <span className="section-label">What You Learn</span>
+                  <h2>Tools Covered in Our Courses</h2>
+                  <p>
+                    Clear, practical training on four everyday AI and design tools —
+                    built in simple language for real results.
+                  </p>
+                </div>
 
-                  <ul className="course-features">
-                    {course.features.map((item) => (
-                      <li key={item}>
-                        <CheckSvg />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <button
-                    type="button"
-                    className={`btn btn-full ${
-                      course.popular ? 'btn-primary' : 'btn-outline'
-                    }`}
-                    onClick={() => handleEnrollClick(course)}
-                  >
-                    Enroll Now • {course.price}
-                  </button>
-                </article>
-              ))}
-            </div>
-
-            {/* Feature Comparison Matrix */}
-            <div className="compare-wrap reveal">
-              <table className="compare-table" aria-label="Program Comparison Matrix">
-                <thead>
-                  <tr>
-                    <th>Program Inclusions</th>
-                    <th>₹0 Demo</th>
-                    <th>₹99 Foundation</th>
-                    <th className="highlight-col">₹199 Professional ★</th>
-                    <th>₹299 Comprehensive</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {COMPARE_ROWS.map((row) => (
-                    <tr key={row.feature}>
-                      <td>{row.feature}</td>
-                      <td>{row.demo}</td>
-                      <td className={row.p99 === '✓' ? 'tbl-yes' : 'tbl-no'}>{row.p99}</td>
-                      <td className={`highlight-col ${row.p199 === '✓' ? 'tbl-yes' : 'tbl-no'}`}>{row.p199}</td>
-                      <td className={row.p299 === '✓' ? 'tbl-yes' : 'tbl-no'}>{row.p299}</td>
-                    </tr>
+                <div className="tools-grid">
+                  {TOOLS_INFO.map((tool) => (
+                    <article
+                      key={tool.key}
+                      className="tool-card reveal"
+                      style={{ '--tool-accent': tool.accent }}
+                    >
+                      <div className="tool-top">
+                        <div className="tool-icon-wrap">
+                          <ToolSvg type={tool.key} />
+                        </div>
+                        <span className="tool-plan-pill">{tool.planTag}</span>
+                      </div>
+                      <h3>{tool.name}</h3>
+                      <p className="tool-sub">{tool.subtitle}</p>
+                      <ul className="tool-points">
+                        {tool.points.map((pt) => (
+                          <li key={pt}>
+                            <span className="tool-dot" aria-hidden="true" />
+                            <span>{pt}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </article>
                   ))}
-                </tbody>
-              </table>
-            </div>
-
-            <p className="course-note reveal">
-              <strong>Disclosure:</strong> Third-party paid software subscriptions
-              (ChatGPT Plus, Canva Pro, Gemini Advanced, Claude Pro) are excluded from
-              all enrollment fees. {CONFIG.brandName} provides structured training
-              materials only and makes no income or job placement guarantees.
-            </p>
-          </div>
-        </section>
-
-        {/* Enrollment Process */}
-        <section className="section section-alt" id="roadmap">
-          <div className="container">
-            <div className="section-head reveal">
-              <span className="section-label">Enrollment Process</span>
-              <h2>Four-Step Onboarding Workflow</h2>
-              <p>
-                Straightforward enrollment backed by documented billing, verified support,
-                and zero hidden subscription mandates.
-              </p>
-            </div>
-
-            <div className="steps-grid">
-              {STEPS.map((step) => (
-                <div key={step.num} className="step-card reveal">
-                  <div className="step-num">{step.num}</div>
-                  <h3>{step.title}</h3>
-                  <p>{step.desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* About Brand, Governance & Awareness */}
-        <section className="section" id="about">
-          <div className="container">
-            <div className="section-head reveal">
-              <span className="section-label">About {CONFIG.brandName}</span>
-              <h2>Structured Skill Education With Transparent Governance</h2>
-              <p>
-                {CONFIG.brandName} delivers practical digital literacy programs under
-                the compliance, invoicing, and support framework of its parent organization.
-              </p>
-            </div>
-
-            <div className="info-grid-3">
-              <div className="glass-box reveal">
-                <div className="box-icon">
-                  <UsersSvg />
-                </div>
-                <h3>Designed For Learners</h3>
-                <p>
-                  No prior programming background is required. Modules focus on
-                  actionable execution across everyday academic and commercial tasks.
-                </p>
-                <ul className="mini-list">
-                  <li>• Students &amp; academic researchers</li>
-                  <li>• Independent creators &amp; freelancers</li>
-                  <li>• Small businesses &amp; local enterprises</li>
-                  <li>• Professionals adopting AI workflows</li>
-                </ul>
-              </div>
-
-              <div className="glass-box reveal">
-                <div className="box-icon">
-                  <ShieldSvg />
-                </div>
-                <h3>Verified Corporate Framework</h3>
-                <p>
-                  All payments, receipts, and formal inquiries are processed strictly
-                  through verified corporate channels for accountability.
-                </p>
-                <ul className="mini-list">
-                  <li>• Brand: <strong>{CONFIG.brandName}</strong></li>
-                  <li>• {CONFIG.parentLabel}: <strong>{CONFIG.parentName}</strong></li>
-                  <li>• MSME Reg: <strong>{CONFIG.udyamNo}</strong></li>
-                  <li>• Official Email: <strong>{CONFIG.email}</strong></li>
-                </ul>
-              </div>
-
-              <div className="glass-box reveal">
-                <div className="box-icon">
-                  <PlaySvg />
-                </div>
-                <h3>Open Educational Resources</h3>
-                <p>
-                  Alongside paid skill programs, {CONFIG.brandName} publishes
-                  public awareness content covering emerging digital and safety topics.
-                </p>
-                <ul className="mini-list">
-                  <li>• Introductory AI usage briefings</li>
-                  <li>• General cyber insurance awareness</li>
-                  <li>• General fire insurance awareness</li>
-                  <li>• Informational only (not licensed advice)</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Contact Us */}
-        <section className="section section-alt" id="contact">
-          <div className="container">
-            <div className="section-head reveal">
-              <span className="section-label">Support &amp; Inquiries</span>
-              <h2>Contact {CONFIG.brandName}</h2>
-              <p>
-                Reach out through our verified channels for program details, payment
-                verification, invoice requests, or refund assistance.
-              </p>
-            </div>
-
-            <div className="contact-grid">
-              <div className="contact-panel reveal">
-                <h3>Official Contact Channels</h3>
-                <p>
-                  Do not remit fees to unverified personal accounts. Conduct all
-                  transactions and inquiries exclusively through the channels listed below.
-                </p>
-
-                <div className="contact-item">
-                  <div>
-                    <small>Official Email</small>
-                    <strong>{CONFIG.email}</strong>
-                  </div>
-                  <button
-                    type="button"
-                    className="copy-btn"
-                    onClick={handleCopyEmail}
-                  >
-                    {copied ? 'Copied!' : 'Copy'}
-                  </button>
-                </div>
-
-                <div className="contact-item">
-                  <div>
-                    <small>Official Phone / WhatsApp</small>
-                    <strong>{CONFIG.whatsappDisplay}</strong>
-                  </div>
-                  <a
-                    href={`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(`Hello ${CONFIG.brandName} Team, I have an inquiry regarding your programs.`)}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="copy-btn"
-                  >
-                    Message ↗
-                  </a>
-                </div>
-
-                <div className="contact-item">
-                  <div>
-                    <small>{CONFIG.parentLabel} Website</small>
-                    <strong>{CONFIG.parentName} (rammsgroups.in)</strong>
-                  </div>
-                  <a
-                    href={CONFIG.parentUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="copy-btn"
-                  >
-                    Visit ↗
-                  </a>
-                </div>
-
-                <div className="contact-item">
-                  <div>
-                    <small>Company &amp; Registration</small>
-                    <strong>{CONFIG.brandName} • {CONFIG.udyamNo}</strong>
-                  </div>
                 </div>
               </div>
+            </section>
 
-              <form
-                className="contact-form-card reveal"
-                onSubmit={(e) => e.preventDefault()}
-              >
-                <h3>Submit an Inquiry</h3>
-                <p>
-                  Complete the fields below and select your preferred communication
-                  channel. Messages are sent only upon your explicit action.
-                </p>
+            {/* Pricing & Course Cards */}
+            <section className="section" id="courses">
+              <div className="container">
+                <div className="section-head reveal">
+                  <span className="section-label">Simple Pricing</span>
+                  <h2>Choose Your Plan</h2>
+                  <p>
+                    One-time payment with no hidden fees. Buy the ₹599 Complete Plan
+                    and get both the ₹149 and ₹299 plans included free.
+                  </p>
+                </div>
 
-                <div className="form-row">
-                  <div className="form-group">
-                    <label htmlFor="db-name">Full Name *</label>
-                    <input
-                      id="db-name"
-                      name="name"
-                      type="text"
-                      placeholder="Enter your full name"
-                      value={formData.name}
-                      onChange={handleFormChange}
-                    />
+                <div className="demo-banner reveal">
+                  <div className="demo-copy">
+                    <span className="demo-tag">₹0 • Free Demo</span>
+                    <h3>Try the Free AI Overview First</h3>
+                    <p>{DEMO_PACK.summary}</p>
                   </div>
-                  <div className="form-group">
-                    <label htmlFor="db-contact">Phone / City</label>
-                    <input
-                      id="db-contact"
-                      name="contact"
-                      type="text"
-                      placeholder="e.g. +91 9XXXXXXXXX / City"
-                      value={formData.contact}
-                      onChange={handleFormChange}
-                    />
-                  </div>
-                </div>
-
-                <div className="form-group">
-                  <label htmlFor="db-topic">Inquiry Category</label>
-                  <select
-                    id="db-topic"
-                    name="topic"
-                    value={formData.topic}
-                    onChange={handleFormChange}
-                  >
-                    <option>₹0 Complimentary Demo Access</option>
-                    <option>Program Inquiry (₹99 / ₹199 / ₹299)</option>
-                    <option>Invoice / Payment Verification</option>
-                    <option>Refund Request (Within 5 Days)</option>
-                    <option>Privacy / Data Request</option>
-                    <option>Institutional / Business Inquiry</option>
-                  </select>
-                </div>
-
-                <div className="form-group">
-                  <label htmlFor="db-message">Message *</label>
-                  <textarea
-                    id="db-message"
-                    name="message"
-                    placeholder="Briefly describe your question, order reference, or program requirement..."
-                    value={formData.message}
-                    onChange={handleFormChange}
-                  />
-                </div>
-
-                {formError && <div className="form-error">{formError}</div>}
-
-                <div className="form-actions">
-                  <button
-                    type="button"
-                    className="btn btn-sky"
-                    onClick={sendContactWhatsApp}
-                  >
-                    Send via WhatsApp ↗
-                  </button>
                   <button
                     type="button"
                     className="btn btn-primary"
-                    onClick={sendContactEmail}
+                    onClick={() => handleAccessClick(DEMO_PACK)}
                   >
-                    Send via Email
+                    Access Free Demo
                   </button>
                 </div>
-              </form>
-            </div>
-          </div>
-        </section>
 
-        {/* Frequently Asked Questions */}
-        <section className="section" id="faq">
-          <div className="container">
-            <div className="section-head reveal">
-              <span className="section-label">FAQ</span>
-              <h2>Frequently Asked Questions</h2>
-            </div>
-
-            <div className="faq-list">
-              {FAQS.map((faq, idx) => {
-                const isOpen = openFaq === idx;
-                return (
-                  <div
-                    key={faq.q}
-                    className={`faq-item reveal ${isOpen ? 'open' : ''}`}
-                  >
-                    <button
-                      type="button"
-                      className="faq-trigger"
-                      aria-expanded={isOpen}
-                      onClick={() => setOpenFaq(isOpen ? -1 : idx)}
+                <div className="courses-grid">
+                  {COURSES.map((course) => (
+                    <article
+                      key={course.id}
+                      className={`course-card reveal ${course.cardStyle}`}
                     >
-                      <span>{faq.q}</span>
-                      <span className="faq-icon" aria-hidden="true">+</span>
-                    </button>
-                    <div className="faq-collapse">
-                      <div className="faq-collapse-inner">
-                        <div className="faq-answer">{faq.a}</div>
+                      {course.badge && (
+                        <span
+                          className={`badge-top ${
+                            course.cardStyle === 'best-value' ? 'emerald' : ''
+                          }`}
+                        >
+                          {course.badge}
+                        </span>
+                      )}
+
+                      <span className="tier-name">{course.tier}</span>
+                      <h3 className="course-title">{course.title}</h3>
+                      <p className="course-best">{course.bestFor}</p>
+
+                      <div className="price-row">
+                        <span className="price">{course.price}</span>
+                        <span className="price-note">one-time fee</span>
                       </div>
+
+                      {course.bundleNote && (
+                        <div className="bundle-callout">
+                          <span>✓</span> {course.bundleNote}
+                        </div>
+                      )}
+
+                      <div className="tool-pills">
+                        {course.tools.map((tool) => (
+                          <span key={tool} className="tool-pill">
+                            {tool}
+                          </span>
+                        ))}
+                      </div>
+
+                      <ul className="course-features">
+                        {course.features.map((item) => (
+                          <li key={item}>
+                            <CheckSvg />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+
+                      <div className="course-btn-group">
+                        <button
+                          type="button"
+                          className={`btn ${
+                            course.cardStyle === 'popular' ? 'btn-primary' : 'btn-ink'
+                          }`}
+                          onClick={() => handleEnrollClick(course)}
+                        >
+                          Enroll Now
+                        </button>
+                        <button
+                          type="button"
+                          className="btn btn-glass"
+                          onClick={() => handleAccessClick(course)}
+                        >
+                          <LockSvg /> Access
+                        </button>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+
+                {/* Comparison Table */}
+                <div className="compare-wrap reveal">
+                  <table className="compare-table" aria-label="Plan Comparison">
+                    <thead>
+                      <tr>
+                        <th>Feature</th>
+                        <th>₹0 Demo</th>
+                        <th>₹149 Starter</th>
+                        <th className="highlight-col">₹299 Creator ★</th>
+                        <th>₹599 Complete</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {COMPARE_ROWS.map((row) => (
+                        <tr key={row.feature}>
+                          <td>{row.feature}</td>
+                          <td>{row.demo}</td>
+                          <td className={row.p149 === '✓' ? 'tbl-yes' : row.p149 === '—' ? 'tbl-no' : ''}>
+                            {row.p149}
+                          </td>
+                          <td
+                            className={`highlight-col ${
+                              row.p299 === '✓' ? 'tbl-yes' : row.p299 === '—' ? 'tbl-no' : ''
+                            }`}
+                          >
+                            {row.p299}
+                          </td>
+                          <td className={row.p599 === '✓' ? 'tbl-yes' : row.p599 === '—' ? 'tbl-no' : ''}>
+                            {row.p599}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+
+                <p className="course-note reveal">
+                  <strong>Note:</strong> Paid third-party subscriptions (ChatGPT Plus,
+                  Canva Pro, Gemini Advanced, Claude Pro) are not included in any plan.
+                  Each paid plan will unlock on its own separate video portal using the
+                  Access button after purchase.
+                </p>
+              </div>
+            </section>
+
+            {/* DEDICATED REFER & EARN SECTION (WhatsApp Only) */}
+            <ReferSection />
+
+            {/* 4-Step Process */}
+            <section className="section" id="roadmap">
+              <div className="container">
+                <div className="section-head reveal">
+                  <span className="section-label">How It Works</span>
+                  <h2>Four Simple Steps</h2>
+                  <p>Easy enrollment, locked course portals, and clear billing.</p>
+                </div>
+
+                <div className="steps-grid">
+                  {STEPS.map((step) => (
+                    <div key={step.num} className="step-card reveal">
+                      <div className="step-num">{step.num}</div>
+                      <h3>{step.title}</h3>
+                      <p>{step.desc}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+
+            {/* About Section */}
+            <section className="section" id="about">
+              <div className="container">
+                <div className="section-head reveal">
+                  <span className="section-label">About DB 360</span>
+                  <h2>Simple Learning, {CONFIG.poweredByText}</h2>
+                  <p>
+                    DB 360 focuses on easy, practical digital training with official
+                    billing and support powered by RAMMS GROUPS.
+                  </p>
+                </div>
+
+                <div className="info-grid-3">
+                  <div className="glass-box reveal">
+                    <div className="box-icon">
+                      <UsersSvg />
+                    </div>
+                    <h3>Who Can Join</h3>
+                    <p>
+                      No coding background is needed. Every topic is explained in
+                      simple, clear steps.
+                    </p>
+                    <ul className="mini-list">
+                      <li>• Students and beginners</li>
+                      <li>• Content creators and freelancers</li>
+                      <li>• Small shop owners and local teams</li>
+                      <li>• Anyone learning daily AI tools</li>
+                    </ul>
+                  </div>
+
+                  <div className="glass-box reveal">
+                    <div className="box-icon">
+                      <ShieldSvg />
+                    </div>
+                    <h3>Official Billing &amp; Trust</h3>
+                    <p>
+                      Every official order and receipt runs through verified RAMMS
+                      GROUPS channels only.
+                    </p>
+                    <ul className="mini-list">
+                      <li>• Brand: <strong>{CONFIG.brandName}</strong></li>
+                      <li>• <strong>{CONFIG.poweredByText}</strong></li>
+                      <li>• MSME Reg: <strong>{CONFIG.udyamNo}</strong></li>
+                      <li>• Email: <strong>{CONFIG.email}</strong></li>
+                    </ul>
+                  </div>
+
+                  <div className="glass-box reveal">
+                    <div className="box-icon">
+                      <PlaySvg />
+                    </div>
+                    <h3>Free Awareness Videos</h3>
+                    <p>
+                      We also share free public awareness videos alongside our paid
+                      AI learning bundles.
+                    </p>
+                    <ul className="mini-list">
+                      <li>• Quick beginner AI tips</li>
+                      <li>• Basic cyber insurance awareness</li>
+                      <li>• Basic fire insurance awareness</li>
+                      <li>• Educational only (not licensed advice)</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* Contact Us (Direct RAMMS GROUPS Channels — No Form / No Sheets Here) */}
+            <section className="section" id="contact">
+              <div className="container">
+                <div className="section-head reveal">
+                  <span className="section-label">Support</span>
+                  <h2>Contact Us</h2>
+                  <p>
+                    Use the official channels below for course help, payment checks, or
+                    refund requests. For online inquiries, please use RAMMS GROUPS
+                    directly.
+                  </p>
+                </div>
+
+                <div className="contact-cards-grid">
+                  <div className="contact-glass-card reveal">
+                    <small>Official WhatsApp &amp; Phone</small>
+                    <strong>{CONFIG.whatsappDisplay}</strong>
+                    <p>
+                      Fastest way for enrollment help, locked portal access, and
+                      Refer &amp; Earn registration.
+                    </p>
+                    <div className="contact-action-row">
+                      <a
+                        href={`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent('Hello DB 360 Team, I have a question about your courses.')}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn btn-whatsapp btn-sm"
+                      >
+                        Chat on WhatsApp ↗
+                      </a>
                     </div>
                   </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
 
-        {/* Legal & Policies Navigation Bar */}
-        <section className="policy-nav-bar section-alt" id="policies">
-          <div className="container">
-            <div className="section-head reveal" style={{ marginBottom: '22px' }}>
-              <span className="section-label">Governance &amp; Compliance</span>
-              <h2>Official Policies &amp; Legal Disclosures</h2>
-              <p>
-                Review each policy section carefully before enrolling in any{' '}
-                {CONFIG.brandName} program.
-              </p>
-            </div>
-            <div className="policy-tabs reveal">
-              <a href="#terms" className="policy-tab">Terms &amp; Conditions</a>
-              <a href="#refund" className="policy-tab">Refund Policy</a>
-              <a href="#privacy" className="policy-tab">Privacy Policy</a>
-              <a href="#disclaimer" className="policy-tab">Disclaimer</a>
-            </div>
-          </div>
-        </section>
+                  <div className="contact-glass-card reveal">
+                    <small>Official Email</small>
+                    <strong>{CONFIG.email}</strong>
+                    <p>
+                      Use email for invoice copies, billing verification, refund
+                      requests, and privacy queries.
+                    </p>
+                    <div className="contact-action-row">
+                      <a href={`mailto:${CONFIG.email}`} className="btn btn-primary btn-sm">
+                        Send Email
+                      </a>
+                      <button
+                        type="button"
+                        className="btn btn-glass btn-sm"
+                        onClick={handleCopyEmail}
+                      >
+                        {copied ? 'Copied!' : 'Copy'}
+                      </button>
+                    </div>
+                  </div>
 
-        {/* SECTION 01: Terms & Conditions */}
-        <section className="policy-section section-alt" id="terms">
-          <div className="container">
-            <div className="policy-wrapper reveal">
-              <div className="policy-header">
-                <div>
-                  <span className="section-label">Section 01 • Legal</span>
-                  <h2>Terms &amp; Conditions</h2>
-                </div>
-                <span className="policy-meta">Effective: {CONFIG.lastUpdated}</span>
-              </div>
-
-              <div className="policy-grid">
-                <div className="policy-clause">
-                  <h3>1. Acceptance &amp; Entity Scope</h3>
-                  <p>
-                    By accessing this website or purchasing any {CONFIG.brandName} program,
-                    you agree to these Terms &amp; Conditions. {CONFIG.brandName} operates
-                    under its {CONFIG.parentLabel.toLowerCase()} organization,{' '}
-                    {CONFIG.parentName} (MSME Udyam Reg: {CONFIG.udyamNo}).
-                  </p>
-                </div>
-
-                <div className="policy-clause">
-                  <h3>2. Scope of Educational Offerings</h3>
-                  <p>
-                    {CONFIG.brandName} delivers digital learning materials, structured
-                    guides, and workflow training covering ChatGPT, Canva, Gemini, and
-                    Claude across tiered plans (₹0 Demo, ₹99, ₹199, and ₹299). Curricula
-                    may be updated periodically to reflect evolving software interfaces.
-                  </p>
-                </div>
-
-                <div className="policy-clause">
-                  <h3>3. Pricing &amp; Authorized Payments</h3>
-                  <p>
-                    All published prices are one-time educational fees with no hidden
-                    monthly auto-renewal. Payments are recognized solely when completed
-                    through official {CONFIG.parentName} invoices or approved payment
-                    gateways linked via <strong>rammsgroups.in</strong>. Cash or unverified
-                    personal transfers are not authorized.
-                  </p>
-                </div>
-
-                <div className="policy-clause">
-                  <h3>4. Eligibility &amp; Guardian Supervision</h3>
-                  <p>
-                    Learners must furnish accurate registration details during enrollment.
-                    Individuals under 18 years of age should enroll and execute transactions
-                    only with the explicit consent and supervision of a parent or legal guardian.
-                  </p>
-                </div>
-
-                <div className="policy-clause">
-                  <h3>5. Intellectual Property &amp; Permitted Use</h3>
-                  <p>
-                    All {CONFIG.brandName} training modules, documents, layouts, and
-                    reference templates are licensed strictly for individual non-commercial
-                    learning. Unauthorized resale, copying, public distribution, or piracy
-                    without prior written authorization is strictly prohibited.
-                  </p>
-                </div>
-
-                <div className="policy-clause">
-                  <h3>6. Account Conduct &amp; Suspension</h3>
-                  <p>
-                    Access may be suspended or revoked in instances of fraudulent payment
-                    activity, abusive chargebacks, credential sharing, misconduct toward
-                    support personnel, or unauthorized redistribution of proprietary material.
-                  </p>
-                </div>
-
-                <div className="policy-clause">
-                  <h3>7. Limitation of Liability</h3>
-                  <p>
-                    Instructional content is supplied on an “as-is” educational basis.{' '}
-                    {CONFIG.brandName} and {CONFIG.parentName} are not liable for feature
-                    changes, pricing updates, or outages imposed by third-party software
-                    providers, nor for outcomes based on independent user decisions.
-                  </p>
-                </div>
-
-                <div className="policy-clause">
-                  <h3>8. Amendments &amp; Dispute Resolution</h3>
-                  <p>
-                    These terms may be revised periodically as offerings evolve and are
-                    governed by applicable laws of India. Any concern should first be
-                    directed to <strong>{CONFIG.email}</strong> for fair, good-faith resolution.
-                  </p>
+                  <div className="contact-glass-card reveal">
+                    <small>{CONFIG.poweredByText}</small>
+                    <strong>rammsgroups.in</strong>
+                    <p>
+                      Visit the main RAMMS GROUPS website for official company
+                      contact options and verified links.
+                    </p>
+                    <div className="contact-action-row">
+                      <a
+                        href={CONFIG.companyUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn btn-ink btn-sm"
+                      >
+                        Visit rammsgroups.in ↗
+                      </a>
+                    </div>
+                  </div>
                 </div>
               </div>
-            </div>
-          </div>
-        </section>
+            </section>
 
-        {/* SECTION 02: Refund & Cancellation Policy */}
-        <section className="policy-section section-alt" id="refund">
-          <div className="container">
-            <div className="policy-wrapper reveal">
-              <div className="policy-header">
-                <div>
-                  <span className="section-label">Section 02 • Billing</span>
-                  <h2>Refund &amp; Cancellation Policy</h2>
-                </div>
-                <span className="policy-meta">5-Day (120-Hour) Window</span>
-              </div>
-
-              <div className="policy-grid">
-                <div className="policy-clause eligible">
-                  <h3>✓ Eligible Cases (Within 5 Days)</h3>
-                  <ul>
-                    <li>• Requests received within 5 days (120 hours) of verified payment.</li>
-                    <li>• Duplicate or accidental multiple payments for the same program.</li>
-                    <li>• Verified non-delivery of access despite support outreach.</li>
-                    <li>• Dissatisfaction reported within the 5-day window via official email with transaction proof.</li>
-                  </ul>
+            {/* FAQ */}
+            <section className="section" id="faq">
+              <div className="container">
+                <div className="section-head reveal">
+                  <span className="section-label">FAQ</span>
+                  <h2>Common Questions</h2>
                 </div>
 
-                <div className="policy-clause ineligible">
-                  <h3>✕ Non-Eligible Cases</h3>
-                  <ul>
-                    <li>• Requests submitted after the 5-day (120-hour) eligibility period.</li>
-                    <li>• Claims concerning third-party paid subscriptions (ChatGPT Plus, Canva Pro, etc.), which are expressly excluded.</li>
-                    <li>• Accounts flagged for unauthorized sharing, resale, or policy breach.</li>
-                    <li>• Transfers made to unverified personal accounts or third-party sites.</li>
-                  </ul>
-                </div>
-
-                <div className="policy-clause">
-                  <h3>Refund Submission Procedure</h3>
-                  <p>
-                    Email <strong>{CONFIG.email}</strong> from your registered email
-                    address with the subject line <em>“{CONFIG.brandName} Refund Request”</em>{' '}
-                    and attach:
-                  </p>
-                  <ul>
-                    <li>1. Full name and enrolled plan (₹99 / ₹199 / ₹299)</li>
-                    <li>2. Official payment gateway transaction ID or receipt screenshot</li>
-                    <li>3. Registered phone number and concise reason for the request</li>
-                  </ul>
-                </div>
-
-                <div className="policy-clause">
-                  <h3>Settlement Timeline &amp; Cancellation</h3>
-                  <p>
-                    Following verification, approved refunds are typically initiated within
-                    2 business days and generally reflect in the original payment source
-                    within 5–7 business days, subject to banking and gateway settlement cycles.
-                    As all plans are one-time purchases, no recurring subscription cancellation is required.
-                  </p>
+                <div className="faq-list">
+                  {FAQS.map((faq, idx) => {
+                    const isOpen = openFaq === idx;
+                    return (
+                      <div key={faq.q} className={`faq-item reveal ${isOpen ? 'open' : ''}`}>
+                        <button
+                          type="button"
+                          className="faq-trigger"
+                          aria-expanded={isOpen}
+                          onClick={() => setOpenFaq(isOpen ? -1 : idx)}
+                        >
+                          <span>{faq.q}</span>
+                          <span className="faq-icon" aria-hidden="true">+</span>
+                        </button>
+                        <div className="faq-collapse">
+                          <div className="faq-collapse-inner">
+                            <div className="faq-answer">{faq.a}</div>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
-            </div>
-          </div>
-        </section>
+            </section>
 
-        {/* SECTION 03: Privacy Policy */}
-        <section className="policy-section section-alt" id="privacy">
-          <div className="container">
-            <div className="policy-wrapper reveal">
-              <div className="policy-header">
-                <div>
-                  <span className="section-label">Section 03 • Data Protection</span>
-                  <h2>Privacy Policy</h2>
+            {/* Policies Navigation */}
+            <section className="policy-nav-bar" id="policies">
+              <div className="container">
+                <div className="section-head reveal" style={{ marginBottom: '22px' }}>
+                  <span className="section-label">Policies</span>
+                  <h2>Terms, Refund, Privacy &amp; Disclaimer</h2>
+                  <p>Please read these clear rules before enrolling.</p>
                 </div>
-                <span className="policy-meta">Effective: {CONFIG.lastUpdated}</span>
-              </div>
-
-              <div className="policy-grid">
-                <div className="policy-clause">
-                  <h3>1. Information Collected</h3>
-                  <p>
-                    During inquiries or enrollment, we may collect your name, email address,
-                    phone/WhatsApp number, city, selected plan, and payment transaction
-                    references solely for service fulfillment and statutory record-keeping.
-                  </p>
-                </div>
-
-                <div className="policy-clause">
-                  <h3>2. Payment Processing Security</h3>
-                  <p>
-                    Digital transactions are processed through authorized payment gateways
-                    (such as Razorpay). {CONFIG.brandName} does not collect, view, or store
-                    debit/credit card CVV codes, banking passwords, or UPI PINs.
-                  </p>
-                </div>
-
-                <div className="policy-clause">
-                  <h3>3. Purpose of Data Usage</h3>
-                  <ul>
-                    <li>• Delivering course access details and curriculum updates</li>
-                    <li>• Issuing official receipts and processing eligible refunds</li>
-                    <li>• Responding to customer support requests</li>
-                    <li>• Preventing fraud, duplicate orders, and unauthorized access</li>
-                  </ul>
-                </div>
-
-                <div className="policy-clause">
-                  <h3>4. Hosting &amp; Third-Party Services</h3>
-                  <p>
-                    This portal does not embed intrusive advertising trackers. Hosting
-                    infrastructure (such as Vercel), typography delivery (Google Fonts),
-                    and external communication/payment providers may process standard technical
-                    logs under their respective privacy policies.
-                  </p>
-                </div>
-
-                <div className="policy-clause">
-                  <h3>5. Confidentiality &amp; Limited Disclosure</h3>
-                  <p>
-                    Personal contact information is neither sold nor leased to third-party
-                    marketers. Data is disclosed only where required for payment settlement,
-                    service delivery, or lawful regulatory compliance.
-                  </p>
-                </div>
-
-                <div className="policy-clause">
-                  <h3>6. User Rights &amp; Privacy Contact</h3>
-                  <p>
-                    In alignment with applicable Indian data protection principles, users
-                    may request correction or deletion of optional contact records (excluding
-                    mandated tax and billing logs) by writing to <strong>{CONFIG.email}</strong>.
-                  </p>
+                <div className="policy-tabs reveal">
+                  <a href="#terms" className="policy-tab">Terms &amp; Conditions</a>
+                  <a href="#refund" className="policy-tab">Refund Policy</a>
+                  <a href="#privacy" className="policy-tab">Privacy Policy</a>
+                  <a href="#disclaimer" className="policy-tab">Disclaimer</a>
                 </div>
               </div>
-            </div>
-          </div>
-        </section>
+            </section>
 
-        {/* SECTION 04: Disclaimer & Verification Notice */}
-        <section className="policy-section section-alt" id="disclaimer" style={{ paddingBottom: '68px' }}>
-          <div className="container">
-            <div className="policy-wrapper reveal">
-              <div className="policy-header">
-                <div>
-                  <span className="section-label">Section 04 • Notices</span>
-                  <h2>Disclaimer &amp; Official Verification Notice</h2>
+            {/* Section 01: Terms & Conditions */}
+            <section className="policy-section" id="terms">
+              <div className="container">
+                <div className="policy-wrapper reveal">
+                  <div className="policy-header">
+                    <div>
+                      <span className="section-label">Section 01</span>
+                      <h2>Terms &amp; Conditions</h2>
+                    </div>
+                    <span className="policy-meta">Updated: {CONFIG.lastUpdated}</span>
+                  </div>
+
+                  <div className="policy-grid">
+                    <div className="policy-clause">
+                      <h3>1. About These Terms</h3>
+                      <p>
+                        By using this website or buying any DB 360 plan, you agree to
+                        these terms. DB 360 is powered by {CONFIG.companyName} (MSME
+                        Udyam Reg: {CONFIG.udyamNo}).
+                      </p>
+                    </div>
+                    <div className="policy-clause">
+                      <h3>2. Course Plans &amp; Bundles</h3>
+                      <p>
+                        We offer digital learning plans at ₹0 (Demo), ₹149, ₹299, and
+                        ₹599. The ₹299 plan includes the ₹149 plan, and the ₹599 plan
+                        includes both the ₹149 and ₹299 plans.
+                      </p>
+                    </div>
+                    <div className="policy-clause">
+                      <h3>3. One-Time Official Payments</h3>
+                      <p>
+                        All prices are one-time fees with no monthly auto-pay. Pay only
+                        through official {CONFIG.companyName} invoices or approved
+                        checkout links on <strong>rammsgroups.in</strong>. Personal UPI
+                        or cash transfers are not valid.
+                      </p>
+                    </div>
+                    <div className="policy-clause">
+                      <h3>4. Age &amp; Correct Details</h3>
+                      <p>
+                        Please share accurate name, phone, and email details when
+                        enrolling. Learners under 18 should join and pay only with the
+                        approval of a legal guardian or family adult.
+                      </p>
+                    </div>
+                    <div className="policy-clause">
+                      <h3>5. Personal Use Only (No Resale)</h3>
+                      <p>
+                        Course videos, PDFs, and notes inside the locked portals are
+                        for one buyer&apos;s personal learning only. Sharing logins,
+                        copying, recording for resale, or posting paid content online
+                        is not allowed.
+                      </p>
+                    </div>
+                    <div className="policy-clause">
+                      <h3>6. Refer &amp; Earn Terms</h3>
+                      <p>
+                        Refer &amp; Earn payouts (₹49 on ₹149, ₹110 on ₹299, ₹195 on
+                        ₹599) apply only after a verified, non-refunded sale. Self-abuse
+                        or fake referrals will cancel commission eligibility.
+                      </p>
+                    </div>
+                    <div className="policy-clause">
+                      <h3>7. Access Suspension</h3>
+                      <p>
+                        We may pause or remove portal access if fraud, login sharing,
+                        reselling, abusive behavior, or policy misuse is found.
+                      </p>
+                    </div>
+                    <div className="policy-clause">
+                      <h3>8. Changes &amp; Disputes</h3>
+                      <p>
+                        We may update course lessons or these terms when tools change.
+                        These terms follow Indian law. For any issue, email{' '}
+                        <strong>{CONFIG.email}</strong> first so we can try to solve it
+                        fairly.
+                      </p>
+                    </div>
+                  </div>
                 </div>
-                <span className="policy-meta">Public Disclosure</span>
               </div>
+            </section>
 
-              <div className="policy-grid">
-                <div className="policy-clause">
-                  <h3>Independent Educational Entity</h3>
-                  <p>
-                    {CONFIG.brandName} is an independent training brand and is not affiliated
-                    with, sponsored by, endorsed, or authorized by OpenAI (ChatGPT), Canva,
-                    Google (Gemini), or Anthropic (Claude). All trademarks remain the property
-                    of their respective owners.
-                  </p>
-                </div>
+            {/* Section 02: Refund Policy (Including Strict 5% Usage Rule) */}
+            <section className="policy-section" id="refund">
+              <div className="container">
+                <div className="policy-wrapper reveal">
+                  <div className="policy-header">
+                    <div>
+                      <span className="section-label">Section 02</span>
+                      <h2>Refund Policy</h2>
+                    </div>
+                    <span className="policy-meta">5% Usage Limit &amp; 5-Day Window</span>
+                  </div>
 
-                <div className="policy-clause">
-                  <h3>No Earnings or Placement Guarantee</h3>
-                  <p>
-                    Skill acquisition enhances digital efficiency; however, individual outcomes
-                    depend on personal effort, execution quality, and market demand.{' '}
-                    {CONFIG.brandName} makes no guarantee of financial earnings, freelance
-                    contracts, or employment placement.
-                  </p>
-                </div>
+                  <div className="policy-grid">
+                    <div className="policy-clause eligible">
+                      <h3>✓ When You Can Get a Refund</h3>
+                      <ul>
+                        <li>• Request sent within 5 days (120 hours) of payment.</li>
+                        <li>• You have viewed or used 5% or less of the course content.</li>
+                        <li>• You paid twice by mistake for the same plan.</li>
+                        <li>• Portal access was not delivered even after contacting support.</li>
+                      </ul>
+                    </div>
 
-                <div className="policy-clause highlight-full">
-                  <h3>Cyber &amp; Fire Insurance Awareness Material</h3>
-                  <p>
-                    Any complimentary educational videos or publications addressing cyber
-                    insurance or fire insurance under {CONFIG.brandName} are provided
-                    exclusively for general awareness. They do not constitute licensed
-                    insurance solicitation, underwriting, or personalized financial advice.
-                    Verify coverage terms with an authorized insurer prior to purchasing any policy.
-                  </p>
+                    <div className="policy-clause ineligible">
+                      <h3>✕ When No Refund Is Given</h3>
+                      <ul>
+                        <li>
+                          • <strong>More than 5% used:</strong> If you open, watch,
+                          download, or complete more than 5% of the course, no refund
+                          will be given.
+                        </li>
+                        <li>• Request sent after 5 days (120 hours) from purchase.</li>
+                        <li>• Asking for third-party paid subscriptions (ChatGPT Plus, Canva Pro, etc.).</li>
+                        <li>• Login sharing, content copying, or unverified personal UPI payments.</li>
+                      </ul>
+                    </div>
+
+                    <div className="policy-clause">
+                      <h3>How to Ask for a Refund</h3>
+                      <p>
+                        Send an email to <strong>{CONFIG.email}</strong> with the
+                        subject <em>&ldquo;DB 360 Refund Request&rdquo;</em> and share:
+                      </p>
+                      <ul>
+                        <li>1. Your full name and plan (₹149 / ₹299 / ₹599)</li>
+                        <li>2. Payment ID or official receipt screenshot</li>
+                        <li>3. Your registered phone number and short reason</li>
+                      </ul>
+                    </div>
+
+                    <div className="policy-clause">
+                      <h3>Processing Time</h3>
+                      <p>
+                        We check course usage (the 5% limit) and payment proof first.
+                        Approved refunds are typically sent within 2 working days and
+                        usually reach your bank or payment method in about 5–7 working
+                        days. Since plans are one-time payments, there is no monthly
+                        subscription to cancel.
+                      </p>
+                    </div>
+                  </div>
                 </div>
               </div>
+            </section>
 
-              <div className="policy-warning-box">
-                <strong>Important Fee Verification Notice:</strong> Neither{' '}
-                {CONFIG.brandName} nor {CONFIG.parentName} charges any job application,
-                registration, or onboarding fee. Do not pay fees (including recurring monthly
-                charges) prompted on third-party job aggregators or unauthorized websites.
-                Always verify directly via <strong>https://rammsgroups.in</strong>,{' '}
-                <strong>{CONFIG.email}</strong>, or <strong>{CONFIG.whatsappDisplay}</strong>.
+            {/* Section 03: Privacy Policy */}
+            <section className="policy-section" id="privacy">
+              <div className="container">
+                <div className="policy-wrapper reveal">
+                  <div className="policy-header">
+                    <div>
+                      <span className="section-label">Section 03</span>
+                      <h2>Privacy Policy</h2>
+                    </div>
+                    <span className="policy-meta">Updated: {CONFIG.lastUpdated}</span>
+                  </div>
+
+                  <div className="policy-grid">
+                    <div className="policy-clause">
+                      <h3>1. Details We Collect</h3>
+                      <p>
+                        When you buy a plan or message us, we may store your name,
+                        phone/WhatsApp number, email, selected plan, and payment ID to
+                        give you access and keep billing records.
+                      </p>
+                    </div>
+                    <div className="policy-clause">
+                      <h3>2. Safe Payments</h3>
+                      <p>
+                        Online payments run through trusted gateways like Razorpay. DB
+                        360 never sees or stores your card CVV, bank password, or UPI
+                        PIN.
+                      </p>
+                    </div>
+                    <div className="policy-clause">
+                      <h3>3. How We Use Your Details</h3>
+                      <ul>
+                        <li>• Giving access to your locked course portal</li>
+                        <li>• Sending receipts and checking refund requests</li>
+                        <li>• Handling Refer &amp; Earn tracking on WhatsApp</li>
+                        <li>• Stopping duplicate orders and fraud</li>
+                      </ul>
+                    </div>
+                    <div className="policy-clause">
+                      <h3>4. Website Services &amp; Links</h3>
+                      <p>
+                        This site does not store online inquiry forms here. External
+                        tools like Vercel hosting, Google Fonts, WhatsApp, and payment
+                        gateways follow their own privacy rules.
+                      </p>
+                    </div>
+                    <div className="policy-clause">
+                      <h3>5. No Selling of Data</h3>
+                      <p>
+                        We do not sell or rent your phone number or email to marketers.
+                        Details are shared only when needed for payment processing,
+                        course delivery, or legal requirements.
+                      </p>
+                    </div>
+                    <div className="policy-clause">
+                      <h3>6. Your Privacy Requests</h3>
+                      <p>
+                        You can ask to fix or delete optional contact details
+                        (excluding required tax/billing records) by writing to{' '}
+                        <strong>{CONFIG.email}</strong>.
+                      </p>
+                    </div>
+                  </div>
+                </div>
               </div>
-            </div>
-          </div>
-        </section>
+            </section>
+
+            {/* Section 04: Disclaimer */}
+            <section className="policy-section" id="disclaimer" style={{ paddingBottom: '68px' }}>
+              <div className="container">
+                <div className="policy-wrapper reveal">
+                  <div className="policy-header">
+                    <div>
+                      <span className="section-label">Section 04</span>
+                      <h2>Disclaimer &amp; Safety Notice</h2>
+                    </div>
+                    <span className="policy-meta">Official Notice</span>
+                  </div>
+
+                  <div className="policy-grid">
+                    <div className="policy-clause">
+                      <h3>Independent Training Brand</h3>
+                      <p>
+                        DB 360 is an independent digital training brand powered by{' '}
+                        {CONFIG.companyName}. It is not connected to, sponsored by, or
+                        approved by OpenAI (ChatGPT), Canva, Google (Gemini), or
+                        Anthropic (Claude).
+                      </p>
+                    </div>
+                    <div className="policy-clause">
+                      <h3>No Income or Job Promise</h3>
+                      <p>
+                        These courses teach practical tool skills. Results depend on
+                        your own effort and practice. We do not promise guaranteed
+                        income, clients, or jobs.
+                      </p>
+                    </div>
+                    <div className="policy-clause highlight-full">
+                      <h3>Free Awareness Content</h3>
+                      <p>
+                        Any free videos about cyber insurance or fire insurance are for
+                        general learning only. They are not licensed insurance or
+                        financial advice. Always check policy terms with a licensed
+                        insurer before buying any insurance.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="policy-warning-box">
+                    <strong>Fraud Safety Alert:</strong> DB 360 and {CONFIG.companyName}{' '}
+                    charge no job application or joining fees. Do not pay unverified
+                    third-party websites or personal accounts. Verify everything only on{' '}
+                    <strong>https://rammsgroups.in</strong>,{' '}
+                    <strong>{CONFIG.email}</strong>, or{' '}
+                    <strong>{CONFIG.whatsappDisplay}</strong>.
+                  </div>
+                </div>
+              </div>
+            </section>
+          </>
+        )}
       </main>
 
-      {/* Clean Light Footer */}
+      {/* Footer */}
       <footer className="footer">
         <div className="container">
           <div className="footer-grid">
@@ -1335,53 +1409,54 @@ export default function Db360App() {
                 </h4>
               </div>
               <p>
-                {CONFIG.brandName} Digital Learning Division. {CONFIG.parentLabel}:{' '}
-                <strong>{CONFIG.parentName}</strong> ({CONFIG.udyamNo}).
+                {CONFIG.poweredByText} ({CONFIG.udyamNo}). Clear, simple digital skill
+                plans with locked video portals.
               </p>
             </div>
 
             <div>
-              <h4>Navigation</h4>
+              <h4>Quick Links</h4>
               <ul className="footer-links">
-                <li><a href="#tools">AI Platforms</a></li>
-                <li><a href="#courses">Programs (₹0 – ₹299)</a></li>
-                <li><a href="#roadmap">Onboarding Process</a></li>
-                <li><a href="#about">About {CONFIG.brandName}</a></li>
-                <li><a href="#faq">FAQ</a></li>
+                <li><a href={`${homePrefix}#tools`}>Tools Covered</a></li>
+                <li><a href={`${homePrefix}#courses`}>Plans (₹0 – ₹599)</a></li>
+                <li><a href="#refer">Refer &amp; Earn</a></li>
+                <li><a href={`${homePrefix}#about`}>About DB 360</a></li>
+                <li><a href={`${homePrefix}#faq`}>FAQ</a></li>
               </ul>
             </div>
 
             <div>
               <h4>Policies</h4>
               <ul className="footer-links">
-                <li><a href="#terms">Terms &amp; Conditions</a></li>
-                <li><a href="#refund">Refund Policy (5 Days)</a></li>
-                <li><a href="#privacy">Privacy Policy</a></li>
-                <li><a href="#disclaimer">Disclaimer &amp; Notice</a></li>
+                <li><a href={`${homePrefix}#terms`}>Terms &amp; Conditions</a></li>
+                <li><a href={`${homePrefix}#refund`}>Refund Policy (5% Rule)</a></li>
+                <li><a href={`${homePrefix}#privacy`}>Privacy Policy</a></li>
+                <li><a href={`${homePrefix}#disclaimer`}>Disclaimer</a></li>
               </ul>
             </div>
 
             <div>
-              <h4>Official Support</h4>
+              <h4>Contact</h4>
               <ul className="footer-links">
-                <li><a href="#contact">Contact Form</a></li>
-                <li><a href={`mailto:${CONFIG.email}`}>{CONFIG.email}</a></li>
                 <li>
                   <a
                     href={`https://wa.me/${CONFIG.whatsappNumber}`}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    {CONFIG.whatsappDisplay}
+                    WhatsApp: {CONFIG.whatsappDisplay}
                   </a>
                 </li>
                 <li>
+                  <a href={`mailto:${CONFIG.email}`}>{CONFIG.email}</a>
+                </li>
+                <li>
                   <a
-                    href={CONFIG.parentUrl}
+                    href={CONFIG.companyUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    {CONFIG.parentLabel}: rammsgroups.in ↗
+                    rammsgroups.in ↗
                   </a>
                 </li>
               </ul>
@@ -1390,86 +1465,119 @@ export default function Db360App() {
 
           <div className="footer-bottom">
             <p>
-              <strong>Legal Notice:</strong> Operational policies published above are
-              standard launch disclosures and may be reviewed by qualified legal counsel
-              for future commercial scaling. Independent brand — not affiliated with OpenAI,
+              Standard launch terms shown above; consider legal review before major
+              commercial expansion. Independent brand — not affiliated with OpenAI,
               Canva, Google, or Anthropic.
             </p>
             <p>
-              © {new Date().getFullYear()} {CONFIG.brandName} • {CONFIG.parentLabel}:{' '}
-              {CONFIG.parentName} ({CONFIG.udyamNo}). All rights reserved.
+              © {new Date().getFullYear()} {CONFIG.brandName} • {CONFIG.poweredByText}.
+              All rights reserved.
             </p>
           </div>
         </div>
       </footer>
 
       {/* Floating Contact Button */}
-      <a href="#contact" className="floating-contact" aria-label="Contact Us">
+      <a
+        href={`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent('Hello DB 360 Team, I need help with your courses.')}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="floating-contact"
+        aria-label="WhatsApp Support"
+      >
         <ChatSvg />
-        <span>Contact Us</span>
+        <span>WhatsApp</span>
       </a>
 
-      {/* Enrollment Modal */}
-      {selectedCourse && (
+      {/* Enroll / Locked Access Modal */}
+      {modalState && (
         <div
           className="modal-backdrop"
           role="dialog"
           aria-modal="true"
-          aria-label={`Enroll in ${selectedCourse.title}`}
-          onClick={() => setSelectedCourse(null)}
+          onClick={() => setModalState(null)}
         >
           <div className="modal-card" onClick={(e) => e.stopPropagation()}>
             <button
               type="button"
               className="modal-close"
-              aria-label="Close modal"
-              onClick={() => setSelectedCourse(null)}
+              aria-label="Close"
+              onClick={() => setModalState(null)}
             >
               ×
             </button>
-            <h3>{selectedCourse.title}</h3>
-            <p className="modal-price">
-              {selectedCourse.price} •{' '}
-              {selectedCourse.id === 'demo0' ? 'Complimentary Access' : 'One-Time Fee'}
-            </p>
-            <div className="modal-tools">
-              {selectedCourse.tools.map((tool) => (
-                <span key={tool} className="tool-pill">
-                  {tool}
-                </span>
-              ))}
-            </div>
-            <p style={{ fontSize: '0.9rem', color: '#526277' }}>
-              Proceed via any verified {CONFIG.brandName} channel below to receive
-              official checkout instructions and access details:
-            </p>
-            <div className="modal-actions">
-              <a
-                href={buildCourseWhatsAppUrl(selectedCourse)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-sky btn-full"
-              >
-                Continue on WhatsApp ↗
-              </a>
-              <a
-                href={buildCourseMailUrl(selectedCourse)}
-                className="btn btn-primary btn-full"
-              >
-                Request via Email ({CONFIG.email})
-              </a>
-              <a
-                href="#contact"
-                className="btn btn-outline btn-full"
-                onClick={() => setSelectedCourse(null)}
-              >
-                Open Inquiry Form
-              </a>
-            </div>
-            <p className="modal-fineprint">
-              Verification Note: Remit payments strictly via official {CONFIG.parentName}{' '}
-              invoices or approved links. 5-day (120-hour) refund eligibility applies.
-            </p>
+
+            {modalState.mode === 'enroll' ? (
+              <>
+                <h3>Enroll: {modalState.course.title}</h3>
+                <p className="modal-price">
+                  {modalState.course.price} • One-Time Payment
+                </p>
+                <div className="modal-tools">
+                  {modalState.course.tools.map((tool) => (
+                    <span key={tool} className="tool-pill">
+                      {tool}
+                    </span>
+                  ))}
+                </div>
+                <p style={{ fontSize: '0.9rem', color: '#4b5c74' }}>
+                  Online checkout (Razorpay) will connect directly here soon. For now,
+                  message our official WhatsApp or email to enroll safely.
+                </p>
+                <div className="modal-actions">
+                  <a
+                    href={buildEnrollWaUrl(modalState.course)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-whatsapp btn-full"
+                  >
+                    Enroll via WhatsApp ↗
+                  </a>
+                  <a
+                    href={`mailto:${CONFIG.email}?subject=${encodeURIComponent(`DB 360 Enrollment - ${modalState.course.title} (${modalState.course.price})`)}`}
+                    className="btn btn-primary btn-full"
+                  >
+                    Email {CONFIG.email}
+                  </a>
+                </div>
+                <p className="modal-fineprint">
+                  No refund after more than 5% of course content is used. Official
+                  payments only via RAMMS GROUPS.
+                </p>
+              </>
+            ) : (
+              <>
+                <h3>Locked Portal: {modalState.course.title}</h3>
+                <p className="modal-price">
+                  <LockSvg /> Separate Video Website • Opening Soon
+                </p>
+                <p style={{ fontSize: '0.9rem', color: '#4b5c74' }}>
+                  Each DB 360 plan has its own locked course website with videos. That
+                  portal link will connect to this Access button once launched.
+                </p>
+                <div className="modal-actions">
+                  <a
+                    href={buildAccessWaUrl(modalState.course)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-whatsapp btn-full"
+                  >
+                    Request Access on WhatsApp ↗
+                  </a>
+                  <button
+                    type="button"
+                    className="btn btn-glass btn-full"
+                    onClick={() => setModalState(null)}
+                  >
+                    Close
+                  </button>
+                </div>
+                <p className="modal-fineprint">
+                  Already enrolled? Keep your official payment receipt ready when
+                  requesting portal access.
+                </p>
+              </>
+            )}
           </div>
         </div>
       )}
