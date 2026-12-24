@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 const CONFIG = {
   brandName: 'DB 360',
@@ -11,9 +11,10 @@ const CONFIG = {
   whatsappDisplay: '+91 91237 42511',
   whatsappNumber: '919123742511',
   lastUpdated: '24 December 2026',
-  // Your PNG file inside public/ folder
+  // IMPORTANT: Match the exact filename inside your public/ folder (case-sensitive).
+  // Example: '/db360-logo.png' or '/dv360-logo.png' or '/db360-logo.jpg'
   customLogoUrl: '/db360-logo.png',
-  // Add Razorpay payment links later when ready:
+  // Add official Razorpay payment links later when ready:
   razorpayLinks: {
     demo0: '',
     starter149: '',
@@ -32,8 +33,8 @@ const CONFIG = {
 const STATS = [
   { value: '4 Tools', label: 'ChatGPT, Canva, Gemini & Claude' },
   { value: '₹149 – ₹599', label: 'Simple One-Time Plans' },
-  { value: 'Up to ₹195', label: 'Refer & Earn Per Sale' },
-  { value: '5% / 5 Days', label: 'Clear Refund Rule' },
+  { value: 'Up to ₹195', label: 'Commission on /refer Page' },
+  { value: '5% / 5 Days', label: 'Clear Refund Policy' },
 ];
 
 const TOOLS_INFO = [
@@ -66,7 +67,7 @@ const TOOLS_INFO = [
     name: 'Gemini',
     subtitle: 'Fast Research & Summaries',
     planTag: '₹299+ Plan',
-    accent: 'linear-gradient(135deg, #2563eb 0%, #6366f1 100%)',
+    accent: 'linear-gradient(135deg, #2563eb 0%, #4f46e5 100%)',
     points: [
       'Research topics and organize ideas quickly',
       'Summarize long notes and documents',
@@ -94,7 +95,7 @@ const DEMO_PACK = {
   price: '₹0',
   tools: ['AI Basics', 'Course Guide', 'Sample Lesson'],
   summary:
-    'Try our free overview first to see how the training works before choosing a paid plan.',
+    'Preview the learning structure at no cost before choosing any paid plan.',
 };
 
 const COURSES = [
@@ -141,7 +142,7 @@ const COURSES = [
     bestFor: 'Complete AI Learning Bundle',
     badge: 'Best Value',
     cardStyle: 'best-value',
-    bundleNote: 'Includes BOTH ₹149 + ₹299 Plans Free',
+    bundleNote: 'Includes BOTH ₹149 + ₹299 Plans',
     features: [
       'Full access to both the ₹149 and ₹299 plans',
       'Claude for long documents, reports, and plans',
@@ -203,48 +204,57 @@ const STEPS = [
   {
     num: '03',
     title: 'Use Access Button',
-    desc: 'After purchase, open the locked video portal for your plan using the Access Course button.',
+    desc: 'After purchase, open the locked video portal for your plan using the Access button.',
   },
   {
     num: '04',
-    title: 'Learn & Share',
-    desc: 'Practice at your own pace on mobile or laptop, and join Refer & Earn on WhatsApp anytime.',
+    title: 'Learn at Your Pace',
+    desc: 'Practice easily on mobile or laptop without any monthly subscription pressure.',
   },
 ];
 
 const FAQS = [
   {
     q: 'If I buy the ₹599 plan, do I get the ₹149 and ₹299 plans too?',
-    a: 'Yes. Buying the ₹599 Complete Plan includes full access to both the ₹149 ChatGPT plan and the ₹299 Creator plan along with the Claude module. Similarly, the ₹299 plan includes the ₹149 plan.',
+    a: 'Yes. The ₹599 Complete Plan includes full access to both the ₹149 ChatGPT plan and the ₹299 Creator plan along with the Claude module. Similarly, the ₹299 plan includes the ₹149 plan.',
   },
   {
-    q: 'What is the Access Course button next to Enroll Now?',
-    a: 'Each paid plan will have its own separate, locked course website with videos. Once live, enrolled learners will use the Access Course button to open their locked portal.',
+    q: 'What is the Access button next to Enroll Now?',
+    a: 'Each paid plan will have its own separate, locked course website with videos. Once live, enrolled learners will use the Access button to open their locked portal.',
   },
   {
-    q: 'When am I NOT eligible for a refund?',
+    q: 'When is a refund NOT given?',
     a: 'No refund is given if you have viewed, opened, downloaded, or used more than 5% of the course content, or if the request is sent after 5 days (120 hours) from purchase.',
   },
   {
     q: 'Are paid AI subscriptions (ChatGPT Plus, Canva Pro, Claude Pro) included?',
-    a: 'No. The fee is only for DB 360 learning content and guides. Paid subscriptions to third-party platforms are not included, and you can practice using their free tiers.',
+    a: 'No. The fee covers DB 360 learning content only. Paid subscriptions to third-party platforms are excluded, and you can practice using their free tiers.',
   },
   {
-    q: 'How does Refer & Earn work?',
-    a: 'It is open to everyone. Message us on WhatsApp only to register and share DB 360 plans. You earn ₹49 on a ₹149 sale, ₹110 on a ₹299 sale, and ₹195 on a ₹599 sale after a confirmed, non-refunded payment.',
+    q: 'Where is the Refer & Earn program?',
+    a: 'Refer & Earn has its own separate page at /refer. You can open it from the navigation bar or footer to view commission tiers (₹49 / ₹110 / ₹195) and join directly on WhatsApp.',
   },
   {
     q: 'How is DB 360 connected to RAMMS GROUPS?',
-    a: 'DB 360 is powered by RAMMS GROUPS (MSME Udyam Reg: UDYAM-UP-70-0040454). Official billing, invoices, and support run through RAMMS GROUPS channels.',
+    a: 'DB 360 is powered by RAMMS GROUPS (MSME Udyam Reg: UDYAM-UP-70-0040454). Official billing, receipts, and support run through RAMMS GROUPS channels.',
   },
 ];
 
-function DbLogoMark({ size = 44 }) {
+function DbLogoMark({ size = 40 }) {
   const [imgFailed, setImgFailed] = useState(false);
+  const imgRef = useRef(null);
+
+  useEffect(() => {
+    const el = imgRef.current;
+    if (el && el.complete && el.naturalWidth === 0) {
+      setImgFailed(true);
+    }
+  }, []);
 
   if (CONFIG.customLogoUrl && !imgFailed) {
     return (
       <img
+        ref={imgRef}
         src={CONFIG.customLogoUrl}
         alt={`${CONFIG.brandName} Logo`}
         className="brand-logo-img"
@@ -276,7 +286,7 @@ function DbLogoMark({ size = 44 }) {
 function ToolSvg({ type }) {
   if (type === 'gpt') {
     return (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
         <path d="M8 9h8" />
         <path d="M8 13h5" />
@@ -285,7 +295,7 @@ function ToolSvg({ type }) {
   }
   if (type === 'canva') {
     return (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <rect width="18" height="14" x="3" y="5" rx="3" />
         <circle cx="8.5" cy="10" r="1.5" />
         <path d="m21 15-5-5L5 21" />
@@ -294,13 +304,13 @@ function ToolSvg({ type }) {
   }
   if (type === 'gemini') {
     return (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M12 2 14.8 9.2 22 12l-7.2 2.8L12 22l-2.8-7.2L2 12l7.2-2.8Z" />
       </svg>
     );
   }
   return (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <polyline points="16 18 22 12 16 6" />
       <polyline points="8 6 2 12 8 18" />
       <line x1="14" y1="4" x2="10" y2="20" />
@@ -310,7 +320,7 @@ function ToolSvg({ type }) {
 
 function CheckSvg() {
   return (
-    <svg className="check-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg className="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M20 6 9 17l-5-5" />
     </svg>
   );
@@ -362,126 +372,21 @@ function ChatSvg() {
   );
 }
 
-function ReferSection() {
-  const buildReferWaUrl = (label = 'DB 360 Refer & Earn Program') => {
-    const text = `Hello DB 360 Team, I want to join the Refer & Earn program (${label}). Please share my referral details.`;
-    return `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`;
-  };
-
-  return (
-    <section className="section" id="refer">
-      <div className="container">
-        <div className="refer-shell reveal">
-          <div className="section-head" style={{ marginBottom: '30px' }}>
-            <span className="section-label">Open Program • WhatsApp Only</span>
-            <h2>Refer &amp; Earn Commission</h2>
-            <p>
-              Open to everyone. Share DB 360 plans with friends or learners and earn a
-              fixed commission on every confirmed, non-refunded sale. All referral
-              registration and tracking happens only on WhatsApp.
-            </p>
-          </div>
-
-          <div className="refer-grid">
-            {REFER_TIERS.map((tier) => (
-              <div key={tier.id} className={`refer-card ${tier.top ? 'top' : ''}`}>
-                <span className="refer-plan-tag">{tier.plan}</span>
-                <div className="refer-earning">{tier.commission}</div>
-                <p className="refer-sub">{tier.sub}</p>
-                <div className="refer-sample">{tier.example}</div>
-                <a
-                  href={buildReferWaUrl(`${tier.plan} - ${tier.commission} commission`)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-whatsapp btn-full"
-                >
-                  Join on WhatsApp ↗
-                </a>
-              </div>
-            ))}
-          </div>
-
-          <div className="refer-bottom-bar">
-            <p>
-              <strong>Simple Rule:</strong> To join Refer &amp; Earn or check payouts,
-              message us on WhatsApp only (no email or form needed). Commission applies
-              only after a successful payment that does not go into a refund. Earnings
-              depend on actual confirmed referrals.
-            </p>
-            <a
-              href={buildReferWaUrl('All Plans')}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-whatsapp"
-            >
-              Message on WhatsApp ↗
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 export default function Db360App({ pageMode = 'home' }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [modalState, setModalState] = useState(null); // { mode: 'enroll' | 'access', course }
+  const [modalState, setModalState] = useState(null);
   const [openFaq, setOpenFaq] = useState(0);
   const [copied, setCopied] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [scrollPct, setScrollPct] = useState(0);
-  const [jsReady, setJsReady] = useState(false);
 
   const isReferPage = pageMode === 'refer';
+  const homePrefix = isReferPage ? '/' : '';
 
   useEffect(() => {
-    setJsReady(true);
-
-    const onScroll = () => {
-      const top = window.scrollY || 0;
-      setScrolled(top > 24);
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      setScrollPct(docHeight > 0 ? Math.min(100, (top / docHeight) * 100) : 0);
-    };
-
     const onKeyDown = (e) => {
       if (e.key === 'Escape') setModalState(null);
     };
-
-    window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('keydown', onKeyDown);
-    onScroll();
-
-    const elements = Array.from(document.querySelectorAll('.reveal'));
-    let observer;
-
-    if (typeof IntersectionObserver !== 'undefined') {
-      observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.04, rootMargin: '0px 0px -16px 0px' }
-      );
-      elements.forEach((el) => observer.observe(el));
-    } else {
-      elements.forEach((el) => el.classList.add('is-visible'));
-    }
-
-    const safetyTimer = window.setTimeout(() => {
-      elements.forEach((el) => el.classList.add('is-visible'));
-    }, 1500);
-
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('keydown', onKeyDown);
-      window.clearTimeout(safetyTimer);
-      if (observer) observer.disconnect();
-    };
+    return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
   const buildEnrollWaUrl = (course) => {
@@ -491,6 +396,11 @@ export default function Db360App({ pageMode = 'home' }) {
 
   const buildAccessWaUrl = (course) => {
     const text = `Hello DB 360 Team, I want access details for the locked ${course.title} (${course.price}) video portal.`;
+    return `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`;
+  };
+
+  const buildReferWaUrl = (label = 'All Plans') => {
+    const text = `Hello DB 360 Team, I want to join the Refer & Earn program (${label}). Please share my referral details.`;
     return `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`;
   };
 
@@ -516,30 +426,19 @@ export default function Db360App({ pageMode = 'home' }) {
     try {
       await navigator.clipboard.writeText(CONFIG.email);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2200);
+      setTimeout(() => setCopied(false), 2000);
     } catch {
       setCopied(false);
     }
   };
 
-  const homePrefix = isReferPage ? '/' : '';
-
   return (
-    <div className={`app-shell ${jsReady ? 'js-ready' : ''}`}>
-      <div className="scroll-progress" style={{ width: `${scrollPct}%` }} aria-hidden="true" />
-      <div className="bg-scene" aria-hidden="true">
-        <div className="frost-orb orb-1" />
-        <div className="frost-orb orb-2" />
-        <div className="frost-orb orb-3" />
-        <div className="frost-orb orb-4" />
-        <div className="bg-dots" />
-      </div>
-
-      {/* Frosted White Sticky Navbar */}
+    <div>
+      {/* Fixed Lightweight Navbar */}
       <div className="navbar-wrap">
-        <header className={`navbar ${scrolled ? 'scrolled' : ''}`}>
+        <header className="navbar">
           <a href={isReferPage ? '/' : '#top'} className="brand" aria-label="DB 360 Home">
-            <DbLogoMark size={44} />
+            <DbLogoMark size={40} />
             <span className="brand-text">
               <span className="brand-title">{CONFIG.brandName}</span>
               <span className="brand-sub">{CONFIG.tagline}</span>
@@ -549,7 +448,9 @@ export default function Db360App({ pageMode = 'home' }) {
           <nav className="nav-links" aria-label="Main Navigation">
             <a href={`${homePrefix}#tools`}>Tools</a>
             <a href={`${homePrefix}#courses`}>Plans</a>
-            <a href={isReferPage ? '#refer' : '#refer'}>Refer &amp; Earn</a>
+            <a href="/refer" className={isReferPage ? 'active-link' : ''}>
+              Refer &amp; Earn
+            </a>
             <a href={`${homePrefix}#policies`}>Policies</a>
             <a href={`${homePrefix}#faq`}>FAQ</a>
             <a href={`${homePrefix}#contact`}>Contact</a>
@@ -583,7 +484,7 @@ export default function Db360App({ pageMode = 'home' }) {
           <div className="mobile-menu">
             <a href={`${homePrefix}#tools`} onClick={() => setMenuOpen(false)}>AI Tools</a>
             <a href={`${homePrefix}#courses`} onClick={() => setMenuOpen(false)}>Plans (₹0 – ₹599)</a>
-            <a href="#refer" onClick={() => setMenuOpen(false)}>Refer &amp; Earn</a>
+            <a href="/refer" onClick={() => setMenuOpen(false)}>Refer &amp; Earn (Separate Page)</a>
             <a href={`${homePrefix}#roadmap`} onClick={() => setMenuOpen(false)}>How It Works</a>
             <a href={`${homePrefix}#about`} onClick={() => setMenuOpen(false)}>About DB 360</a>
             <a href={`${homePrefix}#terms`} onClick={() => setMenuOpen(false)}>Terms &amp; Conditions</a>
@@ -608,17 +509,76 @@ export default function Db360App({ pageMode = 'home' }) {
 
       <main id="top">
         {isReferPage ? (
-          <div style={{ paddingTop: '28px', paddingBottom: '40px' }}>
-            <ReferSection />
-            <div className="container" style={{ textAlign: 'center', marginTop: '12px' }}>
-              <a href="/" className="btn btn-glass">
-                ← Back to DB 360 Home
-              </a>
+          /* ===================== DEDICATED SEPARATE /refer PAGE ===================== */
+          <section className="section">
+            <div className="container">
+              <div className="refer-hero">
+                <span className="section-label">Open Program • WhatsApp Only</span>
+                <h1>DB 360 Refer &amp; Earn</h1>
+                <p>
+                  This program is open to everyone. Share DB 360 plans and earn a fixed
+                  commission on every confirmed, non-refunded sale. All joining and
+                  tracking happens only on WhatsApp.
+                </p>
+                <div className="hero-cta" style={{ justifyContent: 'center', marginBottom: 0 }}>
+                  <a
+                    href={buildReferWaUrl('All Plans')}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-whatsapp"
+                  >
+                    Join on WhatsApp ↗
+                  </a>
+                  <a href="/" className="btn btn-glass">
+                    ← Back to Home
+                  </a>
+                </div>
+              </div>
+
+              <div className="refer-grid">
+                {REFER_TIERS.map((tier) => (
+                  <div key={tier.id} className={`refer-card ${tier.top ? 'top' : ''}`}>
+                    <span className="refer-plan-tag">{tier.plan}</span>
+                    <div className="refer-earning">{tier.commission}</div>
+                    <p className="refer-sub">{tier.sub}</p>
+                    <div className="refer-sample">{tier.example}</div>
+                    <a
+                      href={buildReferWaUrl(`${tier.plan} - ${tier.commission} commission`)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-whatsapp btn-full"
+                    >
+                      Join on WhatsApp ↗
+                    </a>
+                  </div>
+                ))}
+              </div>
+
+              <div className="refer-rules-box">
+                <h2>Simple Referral Rules</h2>
+                <ul className="refer-rules-list">
+                  <li>• <strong>₹49</strong> commission on every confirmed <strong>₹149</strong> sale.</li>
+                  <li>• <strong>₹110</strong> commission on every confirmed <strong>₹299</strong> sale.</li>
+                  <li>• <strong>₹195</strong> commission on every confirmed <strong>₹599</strong> sale.</li>
+                  <li>• Message us on WhatsApp only (no email or online form needed).</li>
+                  <li>• Payout applies only after successful payment that is not refunded.</li>
+                  <li>• Earnings depend on real confirmed referrals (no guaranteed income).</li>
+                </ul>
+              </div>
+
+              <div style={{ textAlign: 'center', display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '10px' }}>
+                <a href="/#courses" className="btn btn-primary">
+                  View Course Plans
+                </a>
+                <a href="/" className="btn btn-glass">
+                  ← Return to DB 360 Home
+                </a>
+              </div>
             </div>
-          </div>
+          </section>
         ) : (
+          /* ===================== MAIN HOMEPAGE (No Refer & Earn Section Here) ===================== */
           <>
-            {/* Hero Section */}
             <section className="hero">
               <div className="container hero-grid">
                 <div>
@@ -641,8 +601,8 @@ export default function Db360App({ pageMode = 'home' }) {
                     <a href="#courses" className="btn btn-primary">
                       View Plans
                     </a>
-                    <a href="#refer" className="btn btn-whatsapp">
-                      Refer &amp; Earn
+                    <a href="/refer" className="btn btn-whatsapp">
+                      Refer &amp; Earn ↗
                     </a>
                     <a
                       href={CONFIG.companyUrl}
@@ -716,7 +676,7 @@ export default function Db360App({ pageMode = 'home' }) {
             <section className="stats-strip" aria-label="Key Highlights">
               <div className="container stats-grid">
                 {STATS.map((s) => (
-                  <div key={s.value} className="stat-card reveal">
+                  <div key={s.value} className="stat-card">
                     <div className="stat-value">{s.value}</div>
                     <div className="stat-label">{s.label}</div>
                   </div>
@@ -724,15 +684,15 @@ export default function Db360App({ pageMode = 'home' }) {
               </div>
             </section>
 
-            {/* REDESIGNED Tools Section (Upgraded from 2nd Screenshot) */}
+            {/* Redesigned Tools Section */}
             <section className="section" id="tools">
               <div className="container">
-                <div className="section-head reveal">
+                <div className="section-head">
                   <span className="section-label">What You Learn</span>
                   <h2>Tools Covered in Our Courses</h2>
                   <p>
                     Clear, practical training on four everyday AI and design tools —
-                    built in simple language for real results.
+                    built in simple language for real use.
                   </p>
                 </div>
 
@@ -740,7 +700,7 @@ export default function Db360App({ pageMode = 'home' }) {
                   {TOOLS_INFO.map((tool) => (
                     <article
                       key={tool.key}
-                      className="tool-card reveal"
+                      className="tool-card"
                       style={{ '--tool-accent': tool.accent }}
                     >
                       <div className="tool-top">
@@ -768,16 +728,16 @@ export default function Db360App({ pageMode = 'home' }) {
             {/* Pricing & Course Cards */}
             <section className="section" id="courses">
               <div className="container">
-                <div className="section-head reveal">
+                <div className="section-head">
                   <span className="section-label">Simple Pricing</span>
                   <h2>Choose Your Plan</h2>
                   <p>
                     One-time payment with no hidden fees. Buy the ₹599 Complete Plan
-                    and get both the ₹149 and ₹299 plans included free.
+                    and get both the ₹149 and ₹299 plans included.
                   </p>
                 </div>
 
-                <div className="demo-banner reveal">
+                <div className="demo-banner">
                   <div className="demo-copy">
                     <span className="demo-tag">₹0 • Free Demo</span>
                     <h3>Try the Free AI Overview First</h3>
@@ -796,7 +756,7 @@ export default function Db360App({ pageMode = 'home' }) {
                   {COURSES.map((course) => (
                     <article
                       key={course.id}
-                      className={`course-card reveal ${course.cardStyle}`}
+                      className={`course-card ${course.cardStyle}`}
                     >
                       {course.badge && (
                         <span
@@ -862,8 +822,7 @@ export default function Db360App({ pageMode = 'home' }) {
                   ))}
                 </div>
 
-                {/* Comparison Table */}
-                <div className="compare-wrap reveal">
+                <div className="compare-wrap">
                   <table className="compare-table" aria-label="Plan Comparison">
                     <thead>
                       <tr>
@@ -898,7 +857,7 @@ export default function Db360App({ pageMode = 'home' }) {
                   </table>
                 </div>
 
-                <p className="course-note reveal">
+                <p className="course-note">
                   <strong>Note:</strong> Paid third-party subscriptions (ChatGPT Plus,
                   Canva Pro, Gemini Advanced, Claude Pro) are not included in any plan.
                   Each paid plan will unlock on its own separate video portal using the
@@ -907,13 +866,29 @@ export default function Db360App({ pageMode = 'home' }) {
               </div>
             </section>
 
-            {/* DEDICATED REFER & EARN SECTION (WhatsApp Only) */}
-            <ReferSection />
+            {/* Compact Link Strip -> Opens Dedicated /refer Page */}
+            <section className="section" style={{ paddingTop: '8px', paddingBottom: '22px' }}>
+              <div className="container">
+                <div className="refer-link-strip">
+                  <div>
+                    <span className="section-label" style={{ marginBottom: '6px' }}>Open Program</span>
+                    <h3>Want to Earn With DB 360?</h3>
+                    <p>
+                      Visit the separate Refer &amp; Earn page to see commission details
+                      and join on WhatsApp.
+                    </p>
+                  </div>
+                  <a href="/refer" className="btn btn-whatsapp">
+                    Open Refer &amp; Earn Page →
+                  </a>
+                </div>
+              </div>
+            </section>
 
             {/* 4-Step Process */}
             <section className="section" id="roadmap">
               <div className="container">
-                <div className="section-head reveal">
+                <div className="section-head">
                   <span className="section-label">How It Works</span>
                   <h2>Four Simple Steps</h2>
                   <p>Easy enrollment, locked course portals, and clear billing.</p>
@@ -921,7 +896,7 @@ export default function Db360App({ pageMode = 'home' }) {
 
                 <div className="steps-grid">
                   {STEPS.map((step) => (
-                    <div key={step.num} className="step-card reveal">
+                    <div key={step.num} className="step-card">
                       <div className="step-num">{step.num}</div>
                       <h3>{step.title}</h3>
                       <p>{step.desc}</p>
@@ -934,7 +909,7 @@ export default function Db360App({ pageMode = 'home' }) {
             {/* About Section */}
             <section className="section" id="about">
               <div className="container">
-                <div className="section-head reveal">
+                <div className="section-head">
                   <span className="section-label">About DB 360</span>
                   <h2>Simple Learning, {CONFIG.poweredByText}</h2>
                   <p>
@@ -944,7 +919,7 @@ export default function Db360App({ pageMode = 'home' }) {
                 </div>
 
                 <div className="info-grid-3">
-                  <div className="glass-box reveal">
+                  <div className="glass-box">
                     <div className="box-icon">
                       <UsersSvg />
                     </div>
@@ -961,7 +936,7 @@ export default function Db360App({ pageMode = 'home' }) {
                     </ul>
                   </div>
 
-                  <div className="glass-box reveal">
+                  <div className="glass-box">
                     <div className="box-icon">
                       <ShieldSvg />
                     </div>
@@ -978,7 +953,7 @@ export default function Db360App({ pageMode = 'home' }) {
                     </ul>
                   </div>
 
-                  <div className="glass-box reveal">
+                  <div className="glass-box">
                     <div className="box-icon">
                       <PlaySvg />
                     </div>
@@ -998,26 +973,25 @@ export default function Db360App({ pageMode = 'home' }) {
               </div>
             </section>
 
-            {/* Contact Us (Direct RAMMS GROUPS Channels — No Form / No Sheets Here) */}
+            {/* Direct Contact Us (No Form / No Sheets Here) */}
             <section className="section" id="contact">
               <div className="container">
-                <div className="section-head reveal">
+                <div className="section-head">
                   <span className="section-label">Support</span>
                   <h2>Contact Us</h2>
                   <p>
                     Use the official channels below for course help, payment checks, or
-                    refund requests. For online inquiries, please use RAMMS GROUPS
-                    directly.
+                    refund requests. Online forms are handled only on RAMMS GROUPS.
                   </p>
                 </div>
 
                 <div className="contact-cards-grid">
-                  <div className="contact-glass-card reveal">
+                  <div className="contact-glass-card">
                     <small>Official WhatsApp &amp; Phone</small>
                     <strong>{CONFIG.whatsappDisplay}</strong>
                     <p>
                       Fastest way for enrollment help, locked portal access, and
-                      Refer &amp; Earn registration.
+                      referral support.
                     </p>
                     <div className="contact-action-row">
                       <a
@@ -1031,7 +1005,7 @@ export default function Db360App({ pageMode = 'home' }) {
                     </div>
                   </div>
 
-                  <div className="contact-glass-card reveal">
+                  <div className="contact-glass-card">
                     <small>Official Email</small>
                     <strong>{CONFIG.email}</strong>
                     <p>
@@ -1052,7 +1026,7 @@ export default function Db360App({ pageMode = 'home' }) {
                     </div>
                   </div>
 
-                  <div className="contact-glass-card reveal">
+                  <div className="contact-glass-card">
                     <small>{CONFIG.poweredByText}</small>
                     <strong>rammsgroups.in</strong>
                     <p>
@@ -1077,7 +1051,7 @@ export default function Db360App({ pageMode = 'home' }) {
             {/* FAQ */}
             <section className="section" id="faq">
               <div className="container">
-                <div className="section-head reveal">
+                <div className="section-head">
                   <span className="section-label">FAQ</span>
                   <h2>Common Questions</h2>
                 </div>
@@ -1086,7 +1060,7 @@ export default function Db360App({ pageMode = 'home' }) {
                   {FAQS.map((faq, idx) => {
                     const isOpen = openFaq === idx;
                     return (
-                      <div key={faq.q} className={`faq-item reveal ${isOpen ? 'open' : ''}`}>
+                      <div key={faq.q} className={`faq-item ${isOpen ? 'open' : ''}`}>
                         <button
                           type="button"
                           className="faq-trigger"
@@ -1094,13 +1068,11 @@ export default function Db360App({ pageMode = 'home' }) {
                           onClick={() => setOpenFaq(isOpen ? -1 : idx)}
                         >
                           <span>{faq.q}</span>
-                          <span className="faq-icon" aria-hidden="true">+</span>
+                          <span className="faq-icon" aria-hidden="true">
+                            {isOpen ? '−' : '+'}
+                          </span>
                         </button>
-                        <div className="faq-collapse">
-                          <div className="faq-collapse-inner">
-                            <div className="faq-answer">{faq.a}</div>
-                          </div>
-                        </div>
+                        {isOpen && <div className="faq-answer">{faq.a}</div>}
                       </div>
                     );
                   })}
@@ -1111,12 +1083,12 @@ export default function Db360App({ pageMode = 'home' }) {
             {/* Policies Navigation */}
             <section className="policy-nav-bar" id="policies">
               <div className="container">
-                <div className="section-head reveal" style={{ marginBottom: '22px' }}>
+                <div className="section-head" style={{ marginBottom: '20px' }}>
                   <span className="section-label">Policies</span>
                   <h2>Terms, Refund, Privacy &amp; Disclaimer</h2>
                   <p>Please read these clear rules before enrolling.</p>
                 </div>
-                <div className="policy-tabs reveal">
+                <div className="policy-tabs">
                   <a href="#terms" className="policy-tab">Terms &amp; Conditions</a>
                   <a href="#refund" className="policy-tab">Refund Policy</a>
                   <a href="#privacy" className="policy-tab">Privacy Policy</a>
@@ -1128,7 +1100,7 @@ export default function Db360App({ pageMode = 'home' }) {
             {/* Section 01: Terms & Conditions */}
             <section className="policy-section" id="terms">
               <div className="container">
-                <div className="policy-wrapper reveal">
+                <div className="policy-wrapper">
                   <div className="policy-header">
                     <div>
                       <span className="section-label">Section 01</span>
@@ -1184,8 +1156,8 @@ export default function Db360App({ pageMode = 'home' }) {
                       <h3>6. Refer &amp; Earn Terms</h3>
                       <p>
                         Refer &amp; Earn payouts (₹49 on ₹149, ₹110 on ₹299, ₹195 on
-                        ₹599) apply only after a verified, non-refunded sale. Self-abuse
-                        or fake referrals will cancel commission eligibility.
+                        ₹599) apply only after a verified, non-refunded sale. Fake
+                        referrals or abuse cancel commission eligibility.
                       </p>
                     </div>
                     <div className="policy-clause">
@@ -1209,10 +1181,10 @@ export default function Db360App({ pageMode = 'home' }) {
               </div>
             </section>
 
-            {/* Section 02: Refund Policy (Including Strict 5% Usage Rule) */}
+            {/* Section 02: Refund Policy */}
             <section className="policy-section" id="refund">
               <div className="container">
-                <div className="policy-wrapper reveal">
+                <div className="policy-wrapper">
                   <div className="policy-header">
                     <div>
                       <span className="section-label">Section 02</span>
@@ -1263,7 +1235,7 @@ export default function Db360App({ pageMode = 'home' }) {
                       <h3>Processing Time</h3>
                       <p>
                         We check course usage (the 5% limit) and payment proof first.
-                        Approved refunds are typically sent within 2 working days and
+                        Approved refunds are typically sent within ~2 working days and
                         usually reach your bank or payment method in about 5–7 working
                         days. Since plans are one-time payments, there is no monthly
                         subscription to cancel.
@@ -1277,7 +1249,7 @@ export default function Db360App({ pageMode = 'home' }) {
             {/* Section 03: Privacy Policy */}
             <section className="policy-section" id="privacy">
               <div className="container">
-                <div className="policy-wrapper reveal">
+                <div className="policy-wrapper">
                   <div className="policy-header">
                     <div>
                       <span className="section-label">Section 03</span>
@@ -1299,7 +1271,7 @@ export default function Db360App({ pageMode = 'home' }) {
                       <h3>2. Safe Payments</h3>
                       <p>
                         Online payments run through trusted gateways like Razorpay. DB
-                        360 never sees or stores your card CVV, bank password, or UPI
+                        360 does not see or store your card CVV, bank password, or UPI
                         PIN.
                       </p>
                     </div>
@@ -1315,7 +1287,7 @@ export default function Db360App({ pageMode = 'home' }) {
                     <div className="policy-clause">
                       <h3>4. Website Services &amp; Links</h3>
                       <p>
-                        This site does not store online inquiry forms here. External
+                        This site does not collect online inquiry forms here. External
                         tools like Vercel hosting, Google Fonts, WhatsApp, and payment
                         gateways follow their own privacy rules.
                       </p>
@@ -1342,9 +1314,9 @@ export default function Db360App({ pageMode = 'home' }) {
             </section>
 
             {/* Section 04: Disclaimer */}
-            <section className="policy-section" id="disclaimer" style={{ paddingBottom: '68px' }}>
+            <section className="policy-section" id="disclaimer" style={{ paddingBottom: '62px' }}>
               <div className="container">
-                <div className="policy-wrapper reveal">
+                <div className="policy-wrapper">
                   <div className="policy-header">
                     <div>
                       <span className="section-label">Section 04</span>
@@ -1403,7 +1375,7 @@ export default function Db360App({ pageMode = 'home' }) {
           <div className="footer-grid">
             <div>
               <div className="footer-brand-row">
-                <DbLogoMark size={40} />
+                <DbLogoMark size={38} />
                 <h4>
                   {CONFIG.brandName} — {CONFIG.tagline}
                 </h4>
@@ -1419,7 +1391,7 @@ export default function Db360App({ pageMode = 'home' }) {
               <ul className="footer-links">
                 <li><a href={`${homePrefix}#tools`}>Tools Covered</a></li>
                 <li><a href={`${homePrefix}#courses`}>Plans (₹0 – ₹599)</a></li>
-                <li><a href="#refer">Refer &amp; Earn</a></li>
+                <li><a href="/refer">Refer &amp; Earn Page</a></li>
                 <li><a href={`${homePrefix}#about`}>About DB 360</a></li>
                 <li><a href={`${homePrefix}#faq`}>FAQ</a></li>
               </ul>
@@ -1465,8 +1437,8 @@ export default function Db360App({ pageMode = 'home' }) {
 
           <div className="footer-bottom">
             <p>
-              Standard launch terms shown above; consider legal review before major
-              commercial expansion. Independent brand — not affiliated with OpenAI,
+              Standard launch terms shown above; legal review is recommended before
+              major commercial expansion. Independent brand — not affiliated with OpenAI,
               Canva, Google, or Anthropic.
             </p>
             <p>
@@ -1477,7 +1449,6 @@ export default function Db360App({ pageMode = 'home' }) {
         </div>
       </footer>
 
-      {/* Floating Contact Button */}
       <a
         href={`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent('Hello DB 360 Team, I need help with your courses.')}`}
         target="_blank"
@@ -1489,7 +1460,6 @@ export default function Db360App({ pageMode = 'home' }) {
         <span>WhatsApp</span>
       </a>
 
-      {/* Enroll / Locked Access Modal */}
       {modalState && (
         <div
           className="modal-backdrop"
