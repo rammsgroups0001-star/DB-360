@@ -10,7 +10,7 @@ const CONFIG = {
   email: 'info@rammsgroups.in',
   whatsappDisplay: '+91 91237 42511',
   whatsappNumber: '919123742511',
-  lastUpdated: '24 December 2026',
+  lastUpdated: '26 December 2026',
   // Keep exact filename matching your public/ folder
   customLogoUrl: '/db360-logo.png',
   // Add official Razorpay payment links later when ready:
@@ -20,12 +20,12 @@ const CONFIG = {
     creator299: '',
     complete599: '',
   },
-  // Add your 3 separate locked course website URLs later when ready:
+  // Live course portal URLs mapped to each plan's Access button:
   courseAccessUrls: {
     demo0: '',
-    starter149: '',
-    creator299: '',
-    complete599: '',
+    starter149: 'https://starterplan.rammsgroups.in/',
+    creator299: 'https://creatorplan.rammsgroups.in',
+    complete599: 'https://completeplan.rammsgroups.in',
   },
 };
 
@@ -157,7 +157,7 @@ const COMPARE_ROWS = [
   { feature: 'Gemini Research Module', demo: '—', p149: '—', p299: '✓', p599: '✓' },
   { feature: 'Claude Writing & Coding Module', demo: '—', p149: '—', p299: '—', p599: '✓' },
   { feature: 'Includes Earlier Lower Plans', demo: '—', p149: '—', p299: '₹149 Included', p599: '₹149 + ₹299' },
-  { feature: 'Separate Locked Video Portal', demo: 'Soon', p149: 'Ready Soon', p299: 'Ready Soon', p599: 'Ready Soon' },
+  { feature: 'Dedicated Course Video Portal', demo: 'Soon', p149: 'Live', p299: 'Live', p599: 'Live' },
   { feature: 'One-Time Payment (No Auto-Pay)', demo: 'Free', p149: '✓', p299: '✓', p599: '✓' },
   { feature: 'Paid AI Tool Subscriptions Included', demo: 'No', p149: 'No', p299: 'No', p599: 'No' },
 ];
@@ -198,12 +198,12 @@ const STEPS = [
   {
     num: '02',
     title: 'Pay Officially',
-    desc: 'Complete a one-time payment only through official RAMMS GROUPS checkout links when live.',
+    desc: 'Complete a one-time payment only through official RAMMS GROUPS checkout links or invoices.',
   },
   {
     num: '03',
     title: 'Use Access Button',
-    desc: 'After purchase, open the locked video portal for your plan using the Access button.',
+    desc: 'Click the Access button on your plan card to open your dedicated course video portal.',
   },
   {
     num: '04',
@@ -218,8 +218,8 @@ const FAQS = [
     a: 'Yes. The ₹599 Complete Plan includes full access to both the ₹149 ChatGPT plan and the ₹299 Creator plan along with the Claude module. Similarly, the ₹299 plan includes the ₹149 plan.',
   },
   {
-    q: 'What is the Access button next to Enroll Now?',
-    a: 'Each paid plan will have its own separate, locked course website with videos. Once live, enrolled learners will use the Access button to open their locked portal.',
+    q: 'Where does the Access button next to Enroll Now open?',
+    a: 'Each paid plan opens its own dedicated DB 360 course portal subdomain: starterplan.rammsgroups.in (₹149), creatorplan.rammsgroups.in (₹299), and completeplan.rammsgroups.in (₹599). Access links are strictly for personal learning use only.',
   },
   {
     q: 'When is a refund NOT given?',
@@ -405,7 +405,7 @@ export default function Db360App() {
   };
 
   const buildAccessWaUrl = (course) => {
-    const text = `Hello DB 360 Team, I want access details for the locked ${course.title} (${course.price}) video portal.`;
+    const text = `Hello DB 360 Team, I want access details for the ${course.title} (${course.price}) video portal.`;
     return `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`;
   };
 
@@ -601,7 +601,7 @@ export default function Db360App() {
               </div>
 
               <div className="stack-foot">
-                <span>Separate locked video portals</span>
+                <span>Dedicated course video portals</span>
                 <a href="#courses" style={{ color: '#1d4ed8', fontWeight: 700 }}>
                   Explore →
                 </a>
@@ -691,73 +691,89 @@ export default function Db360App() {
             </div>
 
             <div className="courses-grid">
-              {COURSES.map((course) => (
-                <article
-                  key={course.id}
-                  className={`course-card ${course.cardStyle}`}
-                >
-                  {course.badge && (
-                    <span
-                      className={`badge-top ${
-                        course.cardStyle === 'best-value' ? 'emerald' : ''
-                      }`}
-                    >
-                      {course.badge}
-                    </span>
-                  )}
-
-                  <span className="tier-name">{course.tier}</span>
-                  <h3 className="course-title">{course.title}</h3>
-                  <p className="course-best">{course.bestFor}</p>
-
-                  <div className="price-row">
-                    <span className="price">{course.price}</span>
-                    <span className="price-note">one-time fee</span>
-                  </div>
-
-                  {course.bundleNote && (
-                    <div className="bundle-callout">
-                      <span>✓</span> {course.bundleNote}
-                    </div>
-                  )}
-
-                  <div className="tool-pills">
-                    {course.tools.map((tool) => (
-                      <span key={tool} className="tool-pill">
-                        {tool}
+              {COURSES.map((course) => {
+                const accessUrl = CONFIG.courseAccessUrls[course.id];
+                return (
+                  <article
+                    key={course.id}
+                    className={`course-card ${course.cardStyle}`}
+                  >
+                    {course.badge && (
+                      <span
+                        className={`badge-top ${
+                          course.cardStyle === 'best-value' ? 'emerald' : ''
+                        }`}
+                      >
+                        {course.badge}
                       </span>
-                    ))}
-                  </div>
+                    )}
 
-                  <ul className="course-features">
-                    {course.features.map((item) => (
-                      <li key={item}>
-                        <CheckSvg />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
+                    <span className="tier-name">{course.tier}</span>
+                    <h3 className="course-title">{course.title}</h3>
+                    <p className="course-best">{course.bestFor}</p>
 
-                  <div className="course-btn-group">
-                    <button
-                      type="button"
-                      className={`btn ${
-                        course.cardStyle === 'popular' ? 'btn-primary' : 'btn-ink'
-                      }`}
-                      onClick={() => handleEnrollClick(course)}
-                    >
-                      Enroll Now
-                    </button>
-                    <button
-                      type="button"
-                      className="btn btn-glass"
-                      onClick={() => handleAccessClick(course)}
-                    >
-                      <LockSvg /> Access
-                    </button>
-                  </div>
-                </article>
-              ))}
+                    <div className="price-row">
+                      <span className="price">{course.price}</span>
+                      <span className="price-note">one-time fee</span>
+                    </div>
+
+                    {course.bundleNote && (
+                      <div className="bundle-callout">
+                        <span>✓</span> {course.bundleNote}
+                      </div>
+                    )}
+
+                    <div className="tool-pills">
+                      {course.tools.map((tool) => (
+                        <span key={tool} className="tool-pill">
+                          {tool}
+                        </span>
+                      ))}
+                    </div>
+
+                    <ul className="course-features">
+                      {course.features.map((item) => (
+                        <li key={item}>
+                          <CheckSvg />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="course-btn-group">
+                      <button
+                        type="button"
+                        className={`btn ${
+                          course.cardStyle === 'popular' ? 'btn-primary' : 'btn-ink'
+                        }`}
+                        onClick={() => handleEnrollClick(course)}
+                      >
+                        Enroll Now
+                      </button>
+
+                      {accessUrl ? (
+                        <a
+                          href={accessUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn btn-glass"
+                          aria-label={`Open ${course.tier} portal`}
+                        >
+                          <LockSvg /> Access
+                        </a>
+                      ) : (
+                        <button
+                          type="button"
+                          className="btn btn-glass"
+                          onClick={() => handleAccessClick(course)}
+                        >
+                          <LockSvg /> Access
+                        </button>
+                      )}
+                    </div>
+                  </article>
+                );
+              })}
             </div>
 
             <div className="compare-wrap">
@@ -798,8 +814,10 @@ export default function Db360App() {
             <p className="course-note">
               <strong>Note:</strong> Paid third-party subscriptions (ChatGPT Plus,
               Canva Pro, Gemini Advanced, Claude Pro) are not included in any plan.
-              Each paid plan will unlock on its own separate video portal using the
-              Access button after purchase.
+              Official course portals:{' '}
+              <strong>starterplan.rammsgroups.in</strong> (₹149),{' '}
+              <strong>creatorplan.rammsgroups.in</strong> (₹299), and{' '}
+              <strong>completeplan.rammsgroups.in</strong> (₹599).
             </p>
           </div>
         </section>
@@ -876,7 +894,7 @@ export default function Db360App() {
             <div className="section-head">
               <span className="section-label">How It Works</span>
               <h2>Four Simple Steps</h2>
-              <p>Easy enrollment, locked course portals, and clear billing.</p>
+              <p>Easy enrollment, dedicated course portals, and clear billing.</p>
             </div>
 
             <div className="steps-grid">
@@ -975,7 +993,7 @@ export default function Db360App() {
                 <small>Official WhatsApp &amp; Phone</small>
                 <strong>{CONFIG.whatsappDisplay}</strong>
                 <p>
-                  Fastest way for enrollment help, locked portal access, and
+                  Fastest way for enrollment help, course portal access, and
                   referral support.
                 </p>
                 <div className="contact-action-row">
@@ -1082,7 +1100,7 @@ export default function Db360App() {
           </div>
         </section>
 
-        {/* Section 01: Terms & Conditions */}
+        {/* Section 01: Strengthened Terms & Conditions */}
         <section className="policy-section" id="terms">
           <div className="container">
             <div className="policy-wrapper">
@@ -1096,69 +1114,179 @@ export default function Db360App() {
 
               <div className="policy-grid">
                 <div className="policy-clause">
-                  <h3>1. About These Terms</h3>
+                  <h3>1. Acceptance &amp; Official Domains</h3>
                   <p>
-                    By using this website or buying any DB 360 plan, you agree to
-                    these terms. DB 360 is powered by {CONFIG.companyName} (MSME
-                    Udyam Reg: {CONFIG.udyamNo}).
+                    By accessing, browsing, or buying any DB 360 plan, you agree to
+                    these legally binding Terms. DB 360 is powered by{' '}
+                    {CONFIG.companyName} (MSME Udyam Reg: {CONFIG.udyamNo}). These
+                    terms apply across{' '}
+                    <strong>db360.rammsgroups.in</strong>,{' '}
+                    <strong>starterplan.rammsgroups.in</strong>,{' '}
+                    <strong>creatorplan.rammsgroups.in</strong>, and{' '}
+                    <strong>completeplan.rammsgroups.in</strong> (with official
+                    billing on <strong>rammsgroups.in</strong>). For DB 360 plans,
+                    these specific DB 360 terms apply instead of general agency/ERP
+                    service terms.
                   </p>
                 </div>
+
                 <div className="policy-clause">
-                  <h3>2. Course Plans &amp; Bundles</h3>
+                  <h3>2. Course Plans, Bundles &amp; Exclusions</h3>
                   <p>
-                    We offer digital learning plans at ₹0 (Demo), ₹149, ₹299, and
-                    ₹599. The ₹299 plan includes the ₹149 plan, and the ₹599 plan
-                    includes both the ₹149 and ₹299 plans.
+                    DB 360 offers digital learning plans at ₹0 (Demo), ₹149
+                    (Starter), ₹299 (Creator, including the ₹149 plan), and ₹599
+                    (Complete, including both the ₹149 and ₹299 plans). All fees
+                    cover DB 360 educational content only. Paid third-party AI
+                    subscriptions (such as ChatGPT Plus, Canva Pro, Gemini
+                    Advanced, or Claude Pro) are strictly excluded.
                   </p>
                 </div>
+
                 <div className="policy-clause">
-                  <h3>3. One-Time Official Payments</h3>
+                  <h3>3. Official One-Time Payments &amp; Anti-Fraud</h3>
                   <p>
-                    All prices are one-time fees with no monthly auto-pay. Pay only
-                    through official {CONFIG.companyName} invoices or approved
-                    checkout links on <strong>rammsgroups.in</strong>. Personal UPI
-                    or cash transfers are not valid.
+                    All plan fees are one-time payments with no automatic monthly
+                    renewal. Payments are valid only when made through official{' '}
+                    {CONFIG.companyName} invoices or approved checkout links on{' '}
+                    <strong>rammsgroups.in</strong>. No individual or representative
+                    may charge extra beyond the listed price or accept cash or
+                    personal UPI transfers. Unverified payments are not valid.
                   </p>
                 </div>
+
                 <div className="policy-clause">
-                  <h3>4. Age &amp; Correct Details</h3>
+                  <h3>4. Eligibility, Guardian Consent &amp; Accuracy</h3>
                   <p>
-                    Please share accurate name, phone, and email details when
-                    enrolling. Learners under 18 should join and pay only with the
-                    approval of a legal guardian or family adult.
+                    You agree to provide accurate name, mobile/WhatsApp number, and
+                    email details for billing, support, and portal verification.
+                    Learners under 18 years of age may enroll, pay, or participate
+                    only with the explicit permission and supervision of a legal
+                    guardian or family adult.
                   </p>
                 </div>
+
                 <div className="policy-clause">
-                  <h3>5. Personal Use Only (No Resale)</h3>
+                  <h3>5. Personal License, Link Protection &amp; Anti-Piracy</h3>
                   <p>
-                    Course videos, PDFs, and notes inside the locked portals are
-                    for one buyer&apos;s personal learning only. Sharing logins,
-                    copying, recording for resale, or posting paid content online
-                    is not allowed.
+                    Each purchase grants one single-buyer, non-transferable,
+                    revocable license for personal learning only. Sharing portal
+                    links or credentials, forwarding paid videos, screen-recording,
+                    copying, downloading for redistribution, reselling, or uploading
+                    DB 360 content publicly or on social/messaging groups is
+                    strictly prohibited.
                   </p>
                 </div>
+
                 <div className="policy-clause">
-                  <h3>6. Refer &amp; Earn Terms</h3>
+                  <h3>6. Content Updates, Hosting &amp; Portal Availability</h3>
                   <p>
-                    Refer &amp; Earn payouts (₹49 on ₹149, ₹110 on ₹299, ₹195 on
-                    ₹599) apply only after a verified, non-refunded sale. Fake
-                    referrals or abuse cancel commission eligibility.
+                    Course parts may be uploaded progressively (Part 1, Part 2,
+                    etc.) and updated, reorganized, or replaced when AI tools
+                    evolve. Portals rely on third-party hosting, DNS/CDN, SSL, and
+                    embedded video platforms such as YouTube; brief maintenance,
+                    browser caching, or provider outages may occasionally occur. We
+                    reserve the right to update portal URLs or enable login/passcode
+                    protection at any time to safeguard buyer access.
                   </p>
                 </div>
+
                 <div className="policy-clause">
-                  <h3>7. Access Suspension</h3>
+                  <h3>7. Intellectual Property &amp; Third-Party Marks</h3>
                   <p>
-                    We may pause or remove portal access if fraud, login sharing,
-                    reselling, abusive behavior, or policy misuse is found.
+                    All original DB 360 lessons, video scripts, graphics, website
+                    code, text, and brand assets belong to DB 360 /{' '}
+                    {CONFIG.companyName}. Third-party names including ChatGPT
+                    (OpenAI), Canva, Gemini (Google), and Claude (Anthropic) belong
+                    to their respective owners and are used solely for educational
+                    reference with no affiliation, sponsorship, or endorsement.
                   </p>
                 </div>
+
                 <div className="policy-clause">
-                  <h3>8. Changes &amp; Disputes</h3>
+                  <h3>8. Acceptable Use &amp; Prohibited Conduct</h3>
                   <p>
-                    We may update course lessons or these terms when tools change.
-                    These terms follow Indian law. For any issue, email{' '}
-                    <strong>{CONFIG.email}</strong> first so we can try to solve it
-                    fairly.
+                    You must not attempt to hack, scrape, copy source files, bypass
+                    access controls, embed our course portals on other sites,
+                    impersonate DB 360 or {CONFIG.companyName}, spread misleading
+                    claims, harass support staff, or use course skills for spam,
+                    fraud, phishing, or any unlawful activity under Indian law.
+                  </p>
+                </div>
+
+                <div className="policy-clause">
+                  <h3>9. Refer &amp; Earn Rules (WhatsApp Only)</h3>
+                  <p>
+                    The optional single-tier Refer &amp; Earn program (₹49 on ₹149,
+                    ₹110 on ₹299, ₹195 on ₹599) runs exclusively on WhatsApp. It is
+                    not a job offer, investment plan, or multi-level/chain-referral
+                    scheme. Commission applies solely to verified, paid, and
+                    non-refunded sales. Self-referrals, fake leads, or misleading
+                    income promises cancel payout eligibility.
+                  </p>
+                </div>
+
+                <div className="policy-clause">
+                  <h3>10. Refunds &amp; Chargeback Verification</h3>
+                  <p>
+                    Refunds strictly follow Section 02 below (within 5 days / 120
+                    hours and 5% or less course content usage). Before filing any
+                    bank dispute or payment chargeback, you agree to email{' '}
+                    <strong>{CONFIG.email}</strong> so we can review and resolve
+                    the issue fairly. For invalid or abusive chargebacks, we may
+                    submit payment receipts, access timestamps, and these Terms to
+                    the payment processor or bank.
+                  </p>
+                </div>
+
+                <div className="policy-clause">
+                  <h3>11. Suspension, Termination &amp; Enforcement</h3>
+                  <p>
+                    DB 360 may immediately restrict, suspend, or permanently remove
+                    access without refund upon detecting piracy, link sharing,
+                    resale, fraud, policy violations, abusive behavior, or false
+                    disputes. Serious fraud, forgery, unauthorized fee collection,
+                    or content theft may also be pursued under applicable Indian
+                    laws, including the Information Technology Act, 2000 and the
+                    Bharatiya Nyaya Sanhita, 2023.
+                  </p>
+                </div>
+
+                <div className="policy-clause">
+                  <h3>12. No Income Guarantee &amp; Liability Limit</h3>
+                  <p>
+                    Courses provide educational skills only, with zero guarantee of
+                    income, clients, or jobs. To the maximum extent permitted by
+                    Indian law, {CONFIG.companyName} and DB 360 are not liable for
+                    indirect losses, lost profits, or third-party AI tool policy or
+                    pricing changes. Our total maximum liability for any claim is
+                    strictly limited to the fee actually paid by you for that
+                    specific plan.
+                  </p>
+                </div>
+
+                <div className="policy-clause">
+                  <h3>13. Privacy, Updates &amp; Severability</h3>
+                  <p>
+                    Your contact and payment metadata is handled in line with
+                    Section 03 and applicable Indian data protection laws
+                    (including DPDP Act, 2023 principles). We may revise these Terms
+                    at any time by updating the date shown above; continued use
+                    after an update indicates acceptance. If any clause is held
+                    unenforceable by a court, all remaining clauses stay in full
+                    effect.
+                  </p>
+                </div>
+
+                <div className="policy-clause">
+                  <h3>14. Governing Law, Grievances &amp; Jurisdiction</h3>
+                  <p>
+                    These Terms are governed by the laws of the Republic of India.
+                    For any complaint or grievance, email{' '}
+                    <strong>{CONFIG.email}</strong> with your order details first;
+                    we aim to review good-faith requests within ~7–14 working days.
+                    Unresolved disputes are subject to the exclusive jurisdiction of
+                    competent courts in{' '}
+                    <strong>Siddharthnagar, Uttar Pradesh, India</strong>.
                   </p>
                 </div>
               </div>
@@ -1199,7 +1327,7 @@ export default function Db360App() {
                     </li>
                     <li>• Request sent after 5 days (120 hours) from purchase.</li>
                     <li>• Asking for third-party paid subscriptions (ChatGPT Plus, Canva Pro, etc.).</li>
-                    <li>• Login sharing, content copying, or unverified personal UPI payments.</li>
+                    <li>• Link sharing, content copying, fake disputes, or unverified personal UPI payments.</li>
                   </ul>
                 </div>
 
@@ -1207,7 +1335,8 @@ export default function Db360App() {
                   <h3>How to Ask for a Refund</h3>
                   <p>
                     Send an email to <strong>{CONFIG.email}</strong> with the
-                    subject <em>&ldquo;DB 360 Refund Request&rdquo;</em> and share:
+                    subject <em>&ldquo;DB 360 Refund Request&rdquo;</em> before
+                    raising any bank dispute or chargeback, and share:
                   </p>
                   <ul>
                     <li>1. Your full name and plan (₹149 / ₹299 / ₹599)</li>
@@ -1263,18 +1392,20 @@ export default function Db360App() {
                 <div className="policy-clause">
                   <h3>3. How We Use Your Details</h3>
                   <ul>
-                    <li>• Giving access to your locked course portal</li>
-                    <li>• Sending receipts and checking refund requests</li>
+                    <li>• Delivering access to official DB 360 course portals</li>
+                    <li>• Sending receipts and verifying refund requests</li>
                     <li>• Handling Refer &amp; Earn tracking on WhatsApp</li>
-                    <li>• Stopping duplicate orders and fraud</li>
+                    <li>• Stopping duplicate orders, link misuse, and fraud</li>
                   </ul>
                 </div>
                 <div className="policy-clause">
-                  <h3>4. Website Services &amp; Links</h3>
+                  <h3>4. Third-Party Hosting &amp; Services</h3>
                   <p>
                     This site does not collect online inquiry forms here. External
-                    tools like Vercel hosting, Google Fonts, WhatsApp, and payment
-                    gateways follow their own privacy rules.
+                    services used to run or support DB 360 — including Cloudflare
+                    DNS/CDN, Vercel hosting, GitHub Pages, embedded YouTube video
+                    players, Google Fonts, WhatsApp, and payment gateways — follow
+                    their own privacy terms.
                   </p>
                 </div>
                 <div className="policy-clause">
@@ -1340,10 +1471,15 @@ export default function Db360App() {
               </div>
 
               <div className="policy-warning-box">
-                <strong>Fraud Safety Alert:</strong> DB 360 and {CONFIG.companyName}{' '}
-                charge no job application or joining fees. Do not pay unverified
-                third-party websites or personal accounts. Verify everything only on{' '}
+                <strong>Fraud Safety Alert &amp; Official Domains:</strong> DB 360
+                and {CONFIG.companyName} charge no job application or joining fees.
+                Do not pay unverified third-party sites or personal accounts.
+                Verify everything only on{' '}
                 <strong>https://rammsgroups.in</strong>,{' '}
+                <strong>https://db360.rammsgroups.in</strong>,{' '}
+                <strong>starterplan.rammsgroups.in</strong>,{' '}
+                <strong>creatorplan.rammsgroups.in</strong>,{' '}
+                <strong>completeplan.rammsgroups.in</strong>,{' '}
                 <strong>{CONFIG.email}</strong>, or{' '}
                 <strong>{CONFIG.whatsappDisplay}</strong>.
               </div>
@@ -1365,7 +1501,7 @@ export default function Db360App() {
               </div>
               <p>
                 {CONFIG.poweredByText} ({CONFIG.udyamNo}). Clear, simple digital skill
-                plans with locked video portals.
+                plans with dedicated video portals.
               </p>
             </div>
 
@@ -1500,13 +1636,13 @@ export default function Db360App() {
               </>
             ) : (
               <>
-                <h3>Locked Portal: {modalState.course.title}</h3>
+                <h3>Course Portal: {modalState.course.title}</h3>
                 <p className="modal-price">
-                  <LockSvg /> Separate Video Website • Opening Soon
+                  <LockSvg /> Dedicated Video Portal • Opening Soon
                 </p>
                 <p style={{ fontSize: '0.9rem', color: '#4b5c74' }}>
-                  Each DB 360 plan has its own locked course website with videos. That
-                  portal link will connect to this Access button once launched.
+                  This portal link will connect to this button once ready. Message
+                  our official WhatsApp below for help.
                 </p>
                 <div className="modal-actions">
                   <a
