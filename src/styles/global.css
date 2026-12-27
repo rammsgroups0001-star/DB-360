@@ -806,6 +806,40 @@ section[id] {
   font-size: 0.83rem;
 }
 
+/* Razorpay Payment Button Alignment */
+.course-btn-group.has-rzp {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.rzp-btn-slot {
+  flex: 1 1 155px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+}
+
+.rzp-btn-form {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+}
+
+.rzp-btn-form .razorpay-payment-button {
+  max-width: 100%;
+}
+
+.course-btn-group.has-rzp .btn-glass {
+  flex: 1 1 105px;
+  min-height: 42px;
+}
+
 /* Comparison Table */
 .compare-wrap {
   margin-top: 30px;
@@ -1559,5 +1593,16 @@ section[id] {
 @media (max-width: 380px) {
   .course-btn-group {
     grid-template-columns: 1fr;
+  }
+
+  .course-btn-group.has-rzp {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .rzp-btn-slot,
+  .course-btn-group.has-rzp .btn-glass {
+    flex: none;
+    width: 100%;
   }
 }
