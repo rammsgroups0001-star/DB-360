@@ -10,7 +10,7 @@ const CONFIG = {
   email: 'info@rammsgroups.in',
   whatsappDisplay: '+91 91237 42511',
   whatsappNumber: '919123742511',
-  lastUpdated: '26 December 2026',
+  lastUpdated: '27 December 2026',
   // Keep exact filename matching your public/ folder
   customLogoUrl: '/db360-logo.png',
   // Add official Razorpay payment links later when ready:
@@ -24,8 +24,8 @@ const CONFIG = {
   courseAccessUrls: {
     demo0: '',
     starter149: 'https://starterplan.rammsgroups.in/',
-    creator299: 'https://creatorplan.rammsgroups.in',
-    complete599: 'https://completeplan.rammsgroups.in',
+    creator299: 'https://creatorplan.rammsgroups.in/',
+    complete599: 'https://completeplan.rammsgroups.in/',
   },
 };
 
@@ -755,7 +755,7 @@ export default function Db360App() {
                         <a
                           href={accessUrl}
                           target="_blank"
-                          rel="noopener noreferrer"
+                          rel="noopener noreferrer nofollow"
                           className="btn btn-glass"
                           aria-label={`Open ${course.tier} portal`}
                         >
@@ -1477,9 +1477,9 @@ export default function Db360App() {
                 Verify everything only on{' '}
                 <strong>https://rammsgroups.in</strong>,{' '}
                 <strong>https://db360.rammsgroups.in</strong>,{' '}
-                <strong>starterplan.rammsgroups.in</strong>,{' '}
-                <strong>creatorplan.rammsgroups.in</strong>,{' '}
-                <strong>completeplan.rammsgroups.in</strong>,{' '}
+                <strong>https://starterplan.rammsgroups.in</strong>,{' '}
+                <strong>https://creatorplan.rammsgroups.in</strong>,{' '}
+                <strong>https://completeplan.rammsgroups.in</strong>,{' '}
                 <strong>{CONFIG.email}</strong>, or{' '}
                 <strong>{CONFIG.whatsappDisplay}</strong>.
               </div>
@@ -1556,9 +1556,8 @@ export default function Db360App() {
 
           <div className="footer-bottom">
             <p>
-              Standard launch terms shown above; legal review is recommended before
-              major commercial expansion. Independent brand — not affiliated with OpenAI,
-              Canva, Google, or Anthropic.
+              Independent training brand — not affiliated with OpenAI, Canva, Google,
+              or Anthropic.
             </p>
             <p>
               © {new Date().getFullYear()} {CONFIG.brandName} • {CONFIG.poweredByText}.
