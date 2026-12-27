@@ -180,6 +180,9 @@ section[id] {
 
 .mobile-menu {
   max-width: 1160px;
+  max-height: calc(100vh - 88px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   margin: 8px auto 0;
   padding: 16px;
   border-radius: 20px;
@@ -410,6 +413,8 @@ section[id] {
   font-weight: 800;
   font-size: 1.06rem;
   color: var(--blue-deep);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .stack-row.active .stack-price {
@@ -865,6 +870,7 @@ section[id] {
   border-radius: 13px;
   background: #ffffff;
   border: 1px solid var(--line);
+  overflow-wrap: anywhere;
 }
 
 /* Compact Redirect Strip on Homepage (Full Refer & Earn lives on /refer) */
@@ -1271,6 +1277,7 @@ section[id] {
   font-size: 0.87rem;
   color: var(--ink-soft);
   line-height: 1.65;
+  overflow-wrap: anywhere;
 }
 
 .policy-clause ul {
@@ -1313,6 +1320,7 @@ section[id] {
   border: 1px solid #fde68a;
   color: #78350f;
   font-size: 0.86rem;
+  overflow-wrap: anywhere;
 }
 
 /* Footer */
@@ -1404,6 +1412,9 @@ section[id] {
 .modal-card {
   width: 100%;
   max-width: 460px;
+  max-height: calc(100vh - 36px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   padding: 26px;
   border-radius: var(--radius-xl);
   background: #ffffff;
