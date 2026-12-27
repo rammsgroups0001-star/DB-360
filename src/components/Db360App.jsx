@@ -17,8 +17,8 @@ const CONFIG = {
   razorpayButtonIds: {
     demo0: '',
     starter149: 'pl_UGyzhLDYE56RTe',
-    creator299: '', // Creator Plan (₹299) ka pl_... ID yahan dalein
-    complete599: '', // Complete Plan (₹599) ka pl_... ID yahan dalein
+    creator299: 'pl_UGzJNIrfevyGxd',
+    complete599: 'pl_UGzKzBmxi883Sh',
   },
   // Optional fallback Payment Page links (used only if buttonId above is empty):
   razorpayLinks: {
