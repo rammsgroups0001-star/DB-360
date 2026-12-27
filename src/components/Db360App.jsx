@@ -13,7 +13,14 @@ const CONFIG = {
   lastUpdated: '27 December 2026',
   // Keep exact filename matching your public/ folder
   customLogoUrl: '/db360-logo.png',
-  // Add official Razorpay payment links later when ready:
+  // Official Razorpay Payment Button IDs (data-payment_button_id from Dashboard Copy Code):
+  razorpayButtonIds: {
+    demo0: '',
+    starter149: 'pl_UGyzhLDYE56RTe',
+    creator299: '', // Creator Plan (₹299) ka pl_... ID yahan dalein
+    complete599: '', // Complete Plan (₹599) ka pl_... ID yahan dalein
+  },
+  // Optional fallback Payment Page links (used only if buttonId above is empty):
   razorpayLinks: {
     demo0: '',
     starter149: '',
@@ -238,6 +245,34 @@ const FAQS = [
     a: 'DB 360 is powered by RAMMS GROUPS (MSME Udyam Reg: UDYAM-UP-70-0040454). Official billing, receipts, and support run through RAMMS GROUPS channels.',
   },
 ];
+
+function RazorpayButton({ buttonId }) {
+  const containerRef = useRef(null);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container || !buttonId) return;
+
+    container.textContent = '';
+
+    const form = document.createElement('form');
+    form.className = 'rzp-btn-form';
+
+    const script = document.createElement('script');
+    script.src = 'https://checkout.razorpay.com/v1/payment-button.js';
+    script.async = true;
+    script.setAttribute('data-payment_button_id', buttonId);
+
+    form.appendChild(script);
+    container.appendChild(form);
+
+    return () => {
+      container.textContent = '';
+    };
+  }, [buttonId]);
+
+  return <div ref={containerRef} className="rzp-btn-slot" />;
+}
 
 function DbLogoMark({ size = 40 }) {
   const [imgFailed, setImgFailed] = useState(false);
@@ -693,6 +728,7 @@ export default function Db360App() {
             <div className="courses-grid">
               {COURSES.map((course) => {
                 const accessUrl = CONFIG.courseAccessUrls[course.id];
+                const buttonId = CONFIG.razorpayButtonIds[course.id];
                 return (
                   <article
                     key={course.id}
@@ -740,16 +776,20 @@ export default function Db360App() {
                       ))}
                     </ul>
 
-                    <div className="course-btn-group">
-                      <button
-                        type="button"
-                        className={`btn ${
-                          course.cardStyle === 'popular' ? 'btn-primary' : 'btn-ink'
-                        }`}
-                        onClick={() => handleEnrollClick(course)}
-                      >
-                        Enroll Now
-                      </button>
+                    <div className={`course-btn-group ${buttonId ? 'has-rzp' : ''}`}>
+                      {buttonId ? (
+                        <RazorpayButton key={buttonId} buttonId={buttonId} />
+                      ) : (
+                        <button
+                          type="button"
+                          className={`btn ${
+                            course.cardStyle === 'popular' ? 'btn-primary' : 'btn-ink'
+                          }`}
+                          onClick={() => handleEnrollClick(course)}
+                        >
+                          Enroll Now
+                        </button>
+                      )}
 
                       {accessUrl ? (
                         <a
@@ -1147,10 +1187,11 @@ export default function Db360App() {
                   <p>
                     All plan fees are one-time payments with no automatic monthly
                     renewal. Payments are valid only when made through official{' '}
-                    {CONFIG.companyName} invoices or approved checkout links on{' '}
-                    <strong>rammsgroups.in</strong>. No individual or representative
-                    may charge extra beyond the listed price or accept cash or
-                    personal UPI transfers. Unverified payments are not valid.
+                    {CONFIG.companyName} invoices or approved checkout links and
+                    buttons on <strong>rammsgroups.in</strong> and{' '}
+                    <strong>db360.rammsgroups.in</strong>. No individual or
+                    representative may charge extra beyond the listed price or accept
+                    cash or personal UPI transfers. Unverified payments are not valid.
                   </p>
                 </div>
 
